@@ -10,6 +10,7 @@ import { FactsRow } from "@/components/sections/FactsRow";
 import { ListBlock } from "@/components/sections/ListBlock";
 import { Row } from "@/components/sections/Row";
 import { projects, SELECTED, TRACKS, type Project } from "@/content/projects";
+import { site } from "@/content/site";
 import { ScrollTrigger } from "@/motion/gsap";
 import { Parallax } from "@/motion/Parallax";
 import { Reveal } from "@/motion/Reveal";
@@ -126,12 +127,30 @@ export function OnePage() {
   return (
     <>
       <CloudHero />
-      <section className={s.intro} data-theme="night">
-        <p>
-          In my first year as an IT Support Technician at Harper Grey LLP, a 280-person law firm in
-          Vancouver, I shipped 9 internal tools. The main one is a legal AI platform I co-built with
-          one other engineer.
-        </p>
+      <section id="about" className={`grid ${s.about}`} data-theme="night">
+        <Reveal as="h2" className="serif">
+          About
+        </Reveal>
+        <div className={s.aboutText}>
+          <p>
+            I co-build the Legal AI Platform at Harper Grey LLP, a 280-person law firm in Vancouver,
+            with one other engineer. My title is IT Support Technician, and in my first year I
+            shipped 9 internal tools.
+          </p>
+          <p className="muted">
+            Working closely with staff and lawyers taught me what people need and will use, so I
+            design and build AI automation by talking with them and listening to their pain points.
+          </p>
+          <p>I&apos;m looking for AI Automation Engineer and AI builder roles from January 2027.</p>
+          <p className={s.aboutLinks}>
+            <a className="ul" href={`mailto:${site.email}`}>
+              Email me
+            </a>
+            <a className="ul" href="#experience">
+              Experience and education
+            </a>
+          </p>
+        </div>
       </section>
       <FactsRow
         theme="night"
@@ -251,88 +270,81 @@ export function OnePage() {
         </ol>
       </section>
 
-      <section id="about" className={s.about} data-theme="night-deep">
-        <div>
-          <div className="hairline" />
-          <Reveal as="h2" className="serif">
-            About
-          </Reveal>
-          <p>
-            I started at Harper Grey LLP in January 2026 as an IT Support Technician, and began work
-            on its Legal AI Platform that May. Working closely with staff and lawyers taught me what
-            people need and will use, so I design and build AI automation by talking with them and
-            listening to their pain points.
-          </p>
-        </div>
-      </section>
-      <ListBlock
-        theme="night-deep"
-        title="Experience"
-        items={[
-          {
-            term: "Harper Grey LLP, IT Support Technician",
-            detail:
-              "Jan 2026 to present. 20+ tickets a day for a 280-person firm, 60+ laptops imaged and deployed, and the tools on this page.",
-          },
-          {
-            term: "BCIT Learning Commons, Peer Tutor",
-            detail:
-              "Sept 2025 to present. About 30 students in Linux, networking, Git and programming.",
-          },
-          {
-            term: "Private Python Tutor",
-            detail: "Jan to May 2025. Students' grades rose by up to 30%.",
-          },
-        ]}
-      />
-      <ListBlock
-        theme="night-deep"
-        title="Education and awards"
-        items={[
-          {
-            term: "Education",
-            detail:
-              "BCIT, Computer Information Technology diploma, December 2026. GPA 95%. Microsoft Certified: Azure Fundamentals, June 2025.",
-          },
-          {
-            term: "Awards",
-            detail:
-              "1st place, Red Team DefTech Hackathon, Vancouver, and national Grand Finalist, 2026. 3rd of 12, BCIT ISSP Project Expo, 2025.",
-          },
-          {
-            term: "Languages",
-            detail:
-              "English and Cantonese (fluent), Mandarin (conversational), Chinese (read and write).",
-          },
-        ]}
-      />
-      <ListBlock
-        theme="night-deep"
-        title="Skills"
-        items={[
-          {
-            term: "AI and LLM",
-            detail: "Claude API, OpenAI API, MCP, RAG (pgvector), LangGraph, n8n, Claude Code",
-          },
-          {
-            term: "Machine learning and data",
-            detail: "scikit-learn, PyTorch, pandas, NumPy, Tableau, Power BI, SQL",
-          },
-          {
-            term: "Software",
-            detail: "Python, TypeScript, Node.js, Next.js, React, Flask, PostgreSQL",
-          },
-          {
-            term: "Automation and IT",
-            detail:
-              "PowerShell, Microsoft Graph API, Azure Automation, Logic Apps, Power Apps, Freshservice, PDQ Deploy",
-          },
-          {
-            term: "Infrastructure and DevOps",
-            detail: "Linux, Docker, Proxmox VE, NGINX, Jenkins, GitHub Actions",
-          },
-        ]}
-      />
+      <div id="experience" className={s.background}>
+        <ListBlock
+          theme="night-deep"
+          title="Experience"
+          items={[
+            {
+              term: "Harper Grey LLP, IT Support Technician",
+              detail:
+                "Jan 2026 to present. 20+ tickets a day for a 280-person firm, 60+ laptops imaged and deployed, and the tools on this page.",
+            },
+            {
+              term: "BCIT School of Health Sciences, Team and Technical Lead",
+              detail:
+                "Sept to Dec 2025, student project for a client. Led a team of 8 to build the Clinical Feedback Helper, an AI assistant for nursing preceptors that runs about 100 sessions a month.",
+            },
+            {
+              term: "BCIT Learning Commons, Peer Tutor",
+              detail:
+                "Sept 2025 to present. About 30 students in Linux, networking, Git and programming.",
+            },
+            {
+              term: "Private Python Tutor",
+              detail: "Jan to May 2025. Students' grades rose by up to 30%.",
+            },
+          ]}
+        />
+        <ListBlock
+          theme="night-deep"
+          title="Education and awards"
+          items={[
+            {
+              term: "Education",
+              detail:
+                "BCIT, Computer Information Technology diploma, December 2026. GPA 95%. Microsoft Certified: Azure Fundamentals, June 2025.",
+            },
+            {
+              term: "Awards",
+              detail:
+                "1st place, Red Team DefTech Hackathon, Vancouver, and national Grand Finalist, 2026. 3rd of 12, BCIT ISSP Project Expo, 2025.",
+            },
+            {
+              term: "Languages",
+              detail:
+                "English and Cantonese (fluent), Mandarin (conversational), Chinese (read and write).",
+            },
+          ]}
+        />
+        <ListBlock
+          theme="night-deep"
+          title="Skills"
+          items={[
+            {
+              term: "AI and LLM",
+              detail: "Claude API, OpenAI API, MCP, RAG (pgvector), LangGraph, n8n, Claude Code",
+            },
+            {
+              term: "Machine learning and data",
+              detail: "scikit-learn, PyTorch, pandas, NumPy, Tableau, Power BI, SQL",
+            },
+            {
+              term: "Software",
+              detail: "Python, TypeScript, Node.js, Next.js, React, Flask, PostgreSQL",
+            },
+            {
+              term: "Automation and IT",
+              detail:
+                "PowerShell, Microsoft Graph API, Azure Automation, Logic Apps, Power Apps, Freshservice, PDQ Deploy",
+            },
+            {
+              term: "Infrastructure and DevOps",
+              detail: "Linux, Docker, Proxmox VE, NGINX, Jenkins, GitHub Actions",
+            },
+          ]}
+        />
+      </div>
 
       {/* native modal dialog: traps focus, Esc closes, page behind goes inert; data-lenis-prevent lets it scroll */}
       <dialog

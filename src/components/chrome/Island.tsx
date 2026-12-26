@@ -7,9 +7,10 @@ import { flushSync } from "react-dom";
 import { site } from "@/content/site";
 import styles from "./Island.module.css";
 
+// in page order: the last one scrolled past is the current section
 const LINKS = [
-  { id: "work", title: "Work" },
   { id: "about", title: "About" },
+  { id: "work", title: "Work" },
   { id: "contact", title: "Contact" },
 ];
 
