@@ -1,0 +1,359 @@
+/* statement and chapter head: hairline, serif title, short paragraph, all centred */
+.statement {
+  padding: 22vh var(--pad) 16vh;
+  text-align: center;
+}
+.statement h2 {
+  margin: 0 auto;
+  max-width: 14em;
+}
+.statement p {
+  margin: 36px auto 0;
+  max-width: 34em;
+}
+
+.chapterHead {
+  padding: 18vh var(--pad) 10vh;
+  text-align: center;
+}
+.chapterHead h2 {
+  margin: 0 auto;
+  max-width: 12em;
+}
+.chapterHead p {
+  margin: 28px auto 0;
+  max-width: 32em;
+}
+
+/* facts row */
+.facts {
+  padding: 4vh var(--pad) 12vh;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+.facts div {
+  border-top: 1px solid currentColor;
+  padding-top: 18px;
+}
+.facts strong {
+  display: block;
+  font: 500 var(--h3) / 0.92 var(--sans);
+  letter-spacing: -0.05em;
+  margin-bottom: 10px;
+}
+.facts span {
+  font-size: var(--small);
+}
+
+/* zig-zag content row */
+.row {
+  padding-block: 9vh;
+  align-items: center;
+}
+.figure {
+  margin: 0;
+  grid-column: 1 / 6;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  position: relative;
+}
+.media {
+  position: absolute;
+  inset: -8% 0;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+}
+.copy {
+  grid-column: 7 / 11;
+}
+.alt .figure {
+  grid-column: 8 / 13;
+  grid-row: 1;
+}
+.alt .copy {
+  grid-column: 3 / 7;
+  grid-row: 1;
+}
+.small .figure {
+  grid-column: 2 / 5;
+}
+.small.alt .figure {
+  grid-column: 9 / 12;
+}
+.row h3 {
+  font: 500 var(--h3) / 0.92 var(--sans);
+  letter-spacing: -0.05em;
+  margin: 0 0 28px;
+}
+.fact {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 9px 12px 8px;
+  margin-bottom: 24px;
+}
+/* labels can wrap on a phone */
+.row .fact {
+  line-height: 1.35;
+}
+.row p {
+  margin: 0 0 16px;
+  max-width: 30em;
+}
+.made {
+  font-size: var(--small);
+}
+.whose {
+  font-size: var(--small);
+  margin: 0 0 12px !important;
+}
+
+/* list block */
+.list {
+  padding: 6vh var(--pad) 12vh;
+}
+.list :is(h2, h3) {
+  font: 500 var(--h5) / 1.2 var(--sans);
+  margin: 0 0 20px;
+  grid-column: 1 / 4;
+}
+.list ul {
+  grid-column: 4 / 12;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list li {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--gap);
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.list li strong {
+  font-weight: 500;
+}
+
+/* flow: the ordered steps of one automation */
+.flow {
+  padding: 0 var(--pad) 2vh;
+}
+.flow h3 {
+  font: 500 var(--h5) / 1.2 var(--sans);
+  margin: 0 0 20px;
+  grid-column: 1 / 4;
+}
+.flow ol {
+  grid-column: 4 / 12;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 28px var(--gap);
+}
+.flow li {
+  border-top: 1px solid currentColor;
+  padding-top: 14px;
+}
+.kind {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 6px 8px 5px;
+  margin-bottom: 12px;
+}
+/* the step where a person decides is the one a reviewer looks for */
+.human .kind {
+  background: var(--fg);
+  color: var(--bg);
+}
+.flow li p {
+  margin: 0;
+}
+.fail {
+  grid-column: 4 / 12;
+  margin: 24px 0 0;
+}
+
+/* architecture table */
+.arch {
+  padding: 8vh var(--pad) 14vh;
+}
+.arch h3 {
+  font: 500 var(--h5) / 1.2 var(--sans);
+  margin: 0;
+  grid-column: 1 / 4;
+}
+.intro {
+  grid-column: 1 / 4;
+  font-size: var(--small);
+  margin: 14px 0 0;
+}
+.arch table {
+  grid-column: 5 / 13;
+  grid-row: 1 / span 2;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--text);
+}
+.arch th {
+  text-align: left;
+  font-weight: 500;
+  padding: 0 0 12px;
+}
+.arch td {
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  vertical-align: top;
+}
+.arch td:first-child {
+  padding-right: 24px;
+  width: 34%;
+}
+.arch td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 16px;
+}
+.own {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 6px 9px 5px;
+}
+.sub td {
+  padding-left: 1.2em;
+}
+.sub td:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1px;
+  background: currentColor;
+  vertical-align: middle;
+  margin: 0 0.5em 0 -1.1em;
+  opacity: 0.5;
+}
+
+/* big quote and lead paragraph: large sans with a hanging first-line indent */
+.quote {
+  padding: 14vh var(--pad) 16vh;
+}
+.quote figure {
+  margin: 0;
+}
+.quote blockquote,
+.lead p {
+  margin: 0;
+  font: 500 var(--h3) / 1.02 var(--sans);
+  letter-spacing: -0.04em;
+  text-indent: 2.4em;
+}
+.quote blockquote {
+  max-width: 20em;
+}
+.lead p {
+  max-width: 22em;
+}
+.quote blockquote > div:not(:first-child),
+.lead p > div:not(:first-child) {
+  text-indent: 0;
+}
+.quote figcaption {
+  margin-top: 32px;
+  font-size: var(--small);
+}
+.lead {
+  padding: 18vh var(--pad) 8vh;
+}
+
+/* full-bleed artwork */
+.bleed {
+  height: 86vh;
+  overflow: hidden;
+}
+.bleedMedia {
+  position: absolute;
+  inset: -10% 0;
+}
+
+/* closing call to action */
+.cta {
+  padding: 24vh var(--pad) 22vh;
+  text-align: center;
+}
+.cta h2 {
+  margin: 0 auto;
+  max-width: 11em;
+}
+.links {
+  margin-top: 56px;
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  flex-wrap: wrap;
+  font-size: var(--h5);
+}
+.links a {
+  min-height: 44px;
+}
+
+@media (max-width: 991px) {
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 28px;
+  }
+  .arch table {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 28px;
+  }
+  .arch h3,
+  .intro,
+  .list :is(h2, h3),
+  .list ul,
+  .flow h3,
+  .flow ol,
+  .fail {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .figure,
+  .alt .figure,
+  .small .figure,
+  .small.alt .figure {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .copy,
+  .alt .copy {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 28px;
+  }
+  .list li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .flow ol {
+    grid-template-columns: 1fr;
+  }
+  .quote blockquote,
+  .lead p {
+    font-size: calc(3.646vw * 1.7);
+  }
+  /* three columns are tight on a phone: let long words break and narrow the gutters */
+  .arch td {
+    overflow-wrap: anywhere;
+  }
+  .arch td:first-child {
+    width: auto;
+    padding-right: 12px;
+  }
+  .arch td:last-child {
+    padding-left: 8px;
+  }
+}

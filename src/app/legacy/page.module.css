@@ -1,0 +1,23 @@
+.chapters {
+  padding: 16vh var(--pad) 18vh;
+}
+.head {
+  text-align: center;
+  margin-bottom: 10vh;
+}
+.head h2 {
+  margin: 0 auto;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  height: calc(40vw * var(--s));
+  min-height: 420px;
+}
+@media (max-width: 650px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+  }
+}

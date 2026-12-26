@@ -1,0 +1,43 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #fff;
+  color: #1f2b5e;
+  display: grid;
+  place-items: center;
+  /* only the script removes this cover; if the script never arrives, drop it anyway */
+  animation: failsafe 0s 8s forwards;
+}
+@keyframes failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+.square {
+  position: relative;
+  width: var(--hero-sq);
+  height: var(--hero-sq);
+}
+.art {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(50%);
+}
+.count {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--small);
+  overflow: hidden;
+}
+.count span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none;
+  }
+}

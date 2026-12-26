@@ -1,0 +1,56 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.visual {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--hero-sq);
+  height: var(--hero-sq);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 11vh;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  text-align: center;
+  padding-inline: var(--pad);
+}
+
+.copy h1 {
+  margin: 0;
+  font-size: var(--h5);
+  line-height: 1.35;
+  font-weight: 500;
+  max-width: 28em;
+}
+
+.cue {
+  position: absolute;
+  left: var(--pad);
+  bottom: 26px;
+  font-size: var(--small);
+  z-index: 3;
+}
+
+@media (max-width: 650px) {
+  .copy {
+    bottom: 13vh;
+  }
+}

@@ -1,0 +1,41 @@
+.next {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: block;
+  color: #fff;
+}
+.media,
+.fill {
+  position: absolute;
+  inset: 0;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.35));
+}
+.label {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 12vh;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.pillNext {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 7px 14px 6px;
+  font-size: var(--small);
+}
+.title {
+  font: 500 var(--h2) / 0.94 var(--sans);
+  letter-spacing: -0.03em;
+}
+.sub {
+  font-size: var(--h5);
+  opacity: 0.85;
+}

@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  /* keep the scrollbar's space when the preloader or overlay locks the page, so nothing shifts sideways */
+  scrollbar-gutter: stable;
+}
+
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+/* the empty scrollbar gutter takes the colour of whatever locked the page (--lock-bg is set alongside the class) */
+html.is-locked {
+  background: var(--lock-bg, var(--bg));
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 500 var(--text) / 1.35 var(--sans);
+  letter-spacing: -0.01em;
+  transition:
+    background-color 0.8s var(--ease),
+    color 0.8s var(--ease);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 6px;
+}
+
+section {
+  position: relative;
+  background: var(--bg);
+  transition: background-color 0.8s var(--ease);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  padding-inline: var(--pad);
+}
+
+.muted {
+  color: var(--muted);
+  transition: color 0.8s var(--ease);
+}
+
+.hairline {
+  width: 1px;
+  height: 30px;
+  background: currentColor;
+  margin: 0 auto 28px;
+  opacity: 0.6;
+}
+
+.serif {
+  font: 300 var(--h2) / 0.94 var(--serif);
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144;
+}
+
+/* room for p and g under the tight lines: Reveal's line mask would cut them off */
+[data-reveal] .line {
+  padding-bottom: 0.2em;
+}
+[data-reveal] .line-mask {
+  margin-bottom: -0.2em;
+}
+
+.wide {
+  font: 400 var(--small) / 1 var(--wide);
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* underline link: wipes out to the right on hover, redraws from the left */
+.ul {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.ul::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.3em;
+  border-bottom: 1px solid;
+  transform-origin: 0 50%;
+  transition: transform 0.65s var(--ease);
+}
+.ul:hover::after,
+.ul:focus-visible::after {
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+.ul svg {
+  width: 0.8em;
+  height: 0.8em;
+  transition: transform 0.65s var(--ease);
+}
+.ul:hover svg {
+  transform: translateX(0.2em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}

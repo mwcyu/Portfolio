@@ -1,0 +1,8 @@
+.foot {
+  padding: 28px var(--pad) 90px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: var(--small);
+}

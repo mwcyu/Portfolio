@@ -1,0 +1,300 @@
+.intro {
+  padding: 8vh var(--pad) 4vh;
+}
+.intro p {
+  max-width: 34em;
+  margin: 0;
+  font-size: var(--h5);
+}
+/* status chip: shipped is solid, everything else outlined */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: var(--small);
+}
+.status {
+  border: 1px solid currentColor;
+  padding: 6px 8px 5px;
+}
+.solid {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.filterBar {
+  padding: 0 var(--pad);
+}
+/* the wall under the project rows: same tile, own artwork; the legal AI platform leads at double size when filtered in */
+.work {
+  padding: 6vh var(--pad) 14vh;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.filters button,
+.more button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid currentColor;
+  background: none;
+  cursor: pointer;
+  transition:
+    background-color 0.65s var(--ease),
+    color 0.65s var(--ease);
+}
+.filters [aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.wall {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px var(--gap);
+}
+.lead {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.tile {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.tileArt {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+}
+/* same parallax frame as the site's content rows */
+.media {
+  position: absolute;
+  inset: -8% 0;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+}
+/* fills the two rows beside it, so its caption lines up with theirs */
+.lead .tileArt {
+  flex: 1;
+}
+.tileTitle {
+  font: 500 var(--h5) / 1.15 var(--sans);
+  letter-spacing: -0.03em;
+}
+.lead .tileTitle {
+  font-size: var(--h3);
+  line-height: 1;
+}
+.leadText {
+  font-size: var(--h5);
+  line-height: 1.25;
+  max-width: 30em;
+  margin-top: 6px;
+}
+.leadLink {
+  padding: 8px 0 6px;
+}
+.tile:hover .leadLink > span::after {
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+/* a centred button under the wall; on two columns it takes the empty place beside the third tile */
+.more {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.more button:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+/* same hover as the chapter cards */
+.tileArt svg {
+  transition:
+    transform 0.9s var(--ease),
+    filter 0.9s var(--ease);
+}
+.tile:hover .tileArt svg {
+  transform: scale(1.045);
+  filter: brightness(1.14) saturate(1.12);
+}
+
+.steps {
+  padding: 0 var(--pad) 16vh;
+}
+.steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 4em 1fr 1fr;
+  gap: 16px var(--gap);
+  align-items: center;
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+}
+.num {
+  font: 300 var(--h3) / 1 var(--serif);
+}
+.steps h3 {
+  font: 500 var(--h5) / 1.2 var(--sans);
+  margin: 0 0 6px;
+}
+.steps p {
+  margin: 0;
+}
+.steps li button {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.about {
+  padding: 16vh var(--pad) 0;
+  text-align: center;
+}
+.about h2 {
+  margin: 0 0 32px;
+}
+.about p {
+  max-width: 34em;
+  margin-inline: auto;
+}
+/* the dialog sits in the top layer, outside the scroll-driven theme, so its colours are fixed */
+.dialog {
+  width: min(780px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 36px;
+  border: 0;
+  background: #141d42;
+  color: #ffffff;
+  --fg: #ffffff;
+  --bg: #141d42;
+  --muted: #b3bddb;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgba(2, 5, 16, 0.75);
+}
+.dialog h2 {
+  font-size: var(--h3);
+  line-height: 1;
+  margin: 14px 0 0;
+}
+.dialog h3 {
+  font-size: var(--text);
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+.dialog p {
+  margin: 0 0 22px;
+}
+.dHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.x {
+  flex: 0 0 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid currentColor;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.x svg {
+  width: 16px;
+}
+.summary {
+  font-size: var(--h5);
+  color: var(--muted);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 12px 0;
+  border-block: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: var(--small);
+}
+.lesson {
+  border: 1px solid currentColor;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+.lesson p {
+  margin: 0;
+}
+.small {
+  font-size: var(--small);
+}
+.dFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.dFoot button {
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+  .lead {
+    grid-row: auto;
+  }
+  .more {
+    grid-column: auto;
+  }
+  .more button {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 650px) {
+  .steps li {
+    grid-template-columns: 3em 1fr;
+  }
+  .steps li button {
+    grid-column: 2;
+  }
+  .dialog {
+    padding: 22px;
+  }
+}

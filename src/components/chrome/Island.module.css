@@ -1,0 +1,100 @@
+.island {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  /* both contents share one cell, so whichever is showing stays centred while the pill changes size */
+  display: grid;
+  place-content: center;
+  place-items: center;
+  width: var(--w, max-content);
+  height: 56px;
+  overflow: clip;
+  border-radius: 28px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: max(15px, var(--small));
+  white-space: nowrap;
+  transition:
+    width 0.6s var(--ease),
+    height 0.6s var(--ease),
+    background-color 0.8s var(--ease),
+    color 0.8s var(--ease);
+}
+.small {
+  height: 46px;
+}
+.island :focus-visible {
+  outline-offset: -3px;
+}
+.full,
+.now {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s 0.2s;
+}
+/* only the hiding side delays visibility: focus moves into the showing side straight away */
+.small .full,
+.island:not(.small) .now {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.15s,
+    visibility 0s 0.15s;
+}
+.full {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 5vw, 40px);
+  padding: 0 clamp(14px, 5vw, 28px);
+}
+.links {
+  display: flex;
+  gap: clamp(10px, 4.4vw, 28px);
+}
+.full a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 9px;
+  border-bottom: 1px solid;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.65s var(--ease);
+}
+.links a:hover::after,
+.links a[aria-current]::after {
+  transform: none;
+  transform-origin: 0 50%;
+}
+.name {
+  font: 300 25px / 1 var(--serif);
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144;
+}
+.now {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 20px 0 14px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.now svg {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.now circle:first-child {
+  opacity: 0.25;
+}

@@ -1,0 +1,62 @@
+.menu {
+  position: fixed;
+  right: var(--pad);
+  bottom: 76px;
+  z-index: 31;
+  width: min(260px, calc(100vw - 2 * var(--pad)));
+  padding: 22px 26px 20px;
+  background: #fff;
+  color: #1c181d;
+  clip-path: inset(100% 0 0 100%);
+  visibility: hidden;
+  transition:
+    clip-path 0.8s var(--ease),
+    visibility 0s 0.8s;
+}
+.open {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.8s var(--ease);
+}
+.menu ul {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.menu li {
+  overflow: hidden;
+}
+.menu li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font: 300 30px / 1.12 var(--serif);
+  letter-spacing: -0.03em;
+}
+.menu li a[aria-current="page"] {
+  opacity: 0.45;
+}
+.small {
+  display: flex;
+  gap: 18px;
+  font-size: 13px;
+  color: #5c585d;
+}
+.small a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s var(--ease);
+}
+.scrimOn {
+  opacity: 1;
+  pointer-events: auto;
+}

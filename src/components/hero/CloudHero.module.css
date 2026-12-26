@@ -1,0 +1,93 @@
+.hero {
+  --h: max(600px, 100svh);
+  height: calc(var(--h) * 2.5); /* the extra height is how long the flight lasts */
+  color: #fff; /* the art stays dark whatever the page theme does */
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: var(--h);
+  overflow: clip;
+  isolation: isolate;
+}
+.sky,
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  will-change: transform;
+}
+.sky {
+  object-fit: cover;
+}
+/* melts into the page colour, so the next section has no seam */
+.ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  background: var(--bg);
+  mask-image: linear-gradient(transparent, #000);
+  transition: background-color 0.8s var(--ease);
+}
+.copy {
+  position: absolute;
+  inset: 24% var(--pad) auto;
+  isolation: isolate;
+  text-align: center;
+}
+/* a soft shadow behind the words keeps them readable over bright cloud and stars */
+.copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14% 0 -34%;
+  background: radial-gradient(
+    closest-side,
+    rgba(5, 9, 28, 0.8),
+    rgba(5, 9, 28, 0.6) 58%,
+    transparent
+  );
+}
+.copy h1 {
+  margin: 0;
+  font-size: min(20vw, calc(var(--h) * 0.34));
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.copy .statement {
+  max-width: 21em;
+  margin: 3.5vh auto 0;
+  font-size: var(--h3);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 36px;
+  margin: 2vh 0 0;
+  font-size: var(--h5);
+}
+.ctas a {
+  min-height: 44px;
+}
+/* the line belongs to the words, not to the taller tap area */
+.ctas a::after {
+  bottom: 5px;
+}
+@media (max-width: 650px) {
+  .copy h1 {
+    font-size: 23.5vw;
+  }
+}
+/* nothing moves, so there is no flight to make room for */
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: var(--h);
+  }
+}

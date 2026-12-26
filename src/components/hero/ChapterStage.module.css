@@ -1,0 +1,46 @@
+.stage {
+  position: relative;
+  height: 260vh;
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* invisible markers: the dark theme holds for the first 62% of the stage, then the page turns light */
+.mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.dark {
+  top: 0;
+  height: 62%;
+}
+.light {
+  top: 62%;
+  bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto;
+  }
+  .pin {
+    position: relative;
+  }
+}

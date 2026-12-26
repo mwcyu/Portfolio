@@ -1,0 +1,38 @@
+:root {
+  --bg: #1f2b5e;
+  --fg: #ffffff;
+  --muted: #aab1d0;
+  --rule: rgba(255, 255, 255, 0.2);
+  --grey: #e3e5eb;
+
+  --ease: cubic-bezier(0.7, 0.6, 0, 1);
+  --ease-next: cubic-bezier(0.5, 0.2, 0, 1);
+  --s: 1;
+  --pad: 4.5vw;
+  --gap: 2.601vw;
+
+  --h1: calc(16vw * var(--s));
+  --h2: calc(5.2vw * var(--s));
+  --h3: calc(3.646vw * var(--s));
+  --h5: max(18px, calc(1.736vw * var(--s)));
+  --text: max(15px, calc(1.2vw * var(--s)));
+  --small: max(13px, calc(0.9vw * var(--s)));
+  --hero-sq: calc(20vw * var(--s));
+
+  --sans: var(--font-sans), system-ui, sans-serif;
+  --serif: var(--font-serif), Georgia, serif;
+  --wide: var(--font-wide), system-ui, sans-serif;
+}
+
+@media (max-width: 991px) {
+  :root {
+    --s: 1.54;
+  }
+}
+
+@media (max-width: 650px) {
+  :root {
+    --s: 2.25;
+    --pad: 5vw;
+  }
+}
