@@ -1,5 +1,5 @@
 .intro {
-  padding: 8vh var(--pad) 4vh;
+  padding: 5vh var(--pad) 3vh;
 }
 .intro p {
   max-width: 34em;
@@ -29,7 +29,7 @@
 }
 /* the wall under the project rows: same tile, own artwork; the legal AI platform leads at double size when filtered in */
 .work {
-  padding: 6vh var(--pad) 14vh;
+  padding: 4vh var(--pad);
 }
 .filters {
   display: flex;
@@ -138,7 +138,7 @@
 }
 
 .steps {
-  padding: 0 var(--pad) 16vh;
+  padding: 0 var(--pad) 4vh;
 }
 .steps ol {
   list-style: none;
@@ -173,7 +173,7 @@
 }
 
 .about {
-  padding: 16vh var(--pad) 0;
+  padding: max(84px, 10vh) var(--pad) 0;
   text-align: center;
 }
 .about h2 {
