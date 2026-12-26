@@ -1,0 +1,15 @@
+name: Deploy
+
+# Only pushes to main deploy. Never add pull_request here: this runs on the home server.
+on:
+  push:
+    branches: [main]
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, legalapp]
+    steps:
+      # Pulls main into /home/mellow/Portfolio and rebuilds /docker/portfolio
+      - run: /usr/bin/portfolio-update
