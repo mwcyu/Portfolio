@@ -36,8 +36,8 @@ const steps = [
     "The file share migration tool was written mostly with Claude Code and Cursor under my direction.",
   ],
   [
-    "Verify before trusting it",
-    "An AI that works once has not been proven, because its answers vary from run to run.",
+    "Evaluate before trusting it",
+    "Model answers vary from run to run, so one good answer proves nothing. I run the same scenarios several times.",
     "clinical",
     "The feedback assistant was tested on 120 scenarios, each run 3 times, and with 25+ people.",
   ],
@@ -133,15 +133,16 @@ export function OnePage() {
         </Reveal>
         <div className={s.aboutText}>
           <p>
-            I co-build the Legal AI Platform at Harper Grey LLP, a 280-person law firm in Vancouver,
-            with one other engineer. My title is IT Support Technician, and in my first year I
-            shipped 9 internal tools.
+            I&apos;m one of two engineers building the Legal AI Platform at Harper Grey LLP, a
+            280-person law firm in Vancouver. I built its voice dictation, its web search with
+            citations, and its search across all the documents in a matter. My job title is IT
+            Support Technician.
           </p>
           <p className="muted">
-            Working closely with staff and lawyers taught me what people need and will use, so I
-            design and build AI automation by talking with them and listening to their pain points.
+            I also support the people who use it, so I hear first when something doesn&apos;t work.
+            That is how voice dictation and dark mode got built: lawyers asked for them.
           </p>
-          <p>I&apos;m looking for AI Automation Engineer and AI builder roles from January 2027.</p>
+          <p>I&apos;m looking for AI engineer roles from January 2027.</p>
           <p className={s.aboutLinks}>
             <a className="ul" href={`mailto:${site.email}`}>
               Email me
@@ -155,9 +156,9 @@ export function OnePage() {
       <FactsRow
         theme="night"
         items={[
-          { value: "9", label: "internal tools shipped in my first year" },
           { value: "100+", label: "people use the Legal AI Platform each month" },
-          { value: "~390", label: "hours saved by one migration tool" },
+          { value: "120", label: "test scenarios, each run 3 times, for the clinical assistant" },
+          { value: "~100%", label: "test coverage on the platform's model provider layer" },
           { value: "1st", label: "Red Team DefTech Hackathon, Vancouver" },
         ]}
       />
@@ -278,7 +279,7 @@ export function OnePage() {
             {
               term: "Harper Grey LLP, IT Support Technician",
               detail:
-                "Jan 2026 to present. 20+ tickets a day for a 280-person firm, 60+ laptops imaged and deployed, and the tools on this page.",
+                "Jan 2026 to present. One of two engineers on the Legal AI Platform since May 2026. Shipped 9 internal tools in the first year, while resolving 20+ support tickets a day for a 280-person firm.",
             },
             {
               term: "BCIT School of Health Sciences, Team and Technical Lead",
@@ -323,7 +324,8 @@ export function OnePage() {
           items={[
             {
               term: "AI and LLM",
-              detail: "Claude API, OpenAI API, MCP, RAG (pgvector), LangGraph, n8n, Claude Code",
+              detail:
+                "Claude API, OpenAI Responses API, tool calling, MCP, RAG, pgvector, Pinecone, LangGraph, n8n, prompt caching, scenario testing, Claude Code",
             },
             {
               term: "Machine learning and data",

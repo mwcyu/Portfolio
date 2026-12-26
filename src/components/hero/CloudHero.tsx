@@ -89,8 +89,8 @@ export function CloudHero() {
             {site.name}
           </h1>
           <Reveal as="p" className={`serif ${styles.statement}`}>
-            I build AI tools and automation for a law firm, starting from the problems people bring
-            me in IT support.
+            I build LLM tools that people use at work, including a legal AI platform with 100+ users
+            a month.
           </Reveal>
           <p className={styles.ctas}>
             <a className="ul" href="#work">
