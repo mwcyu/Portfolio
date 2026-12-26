@@ -1,6 +1,12 @@
 // Checked against the career wiki on 2026-12-25.
 import type { ArtKind } from "@/content/types";
 
+/** the steps drawn on a project row's artwork */
+export type Diagram = {
+  title: string;
+  steps: { by: "Person" | "Tool" | "AI"; text: string }[];
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -9,8 +15,8 @@ export type Project = {
   art: ArtKind;
   /** the one line under the title on the work wall */
   result: string;
-  /** set on the projects that get a full row above the wall: the title in two lines, and a paragraph */
-  row?: { title: [string, string]; body: string };
+  /** set on the projects that get a full row above the wall: the title in two lines, a paragraph and a diagram */
+  row?: { title: [string, string]; body: string; diagram: Diagram };
   role: string;
   when?: string;
   summary: string;
@@ -34,6 +40,18 @@ export const projects: Project[] = [
     row: {
       title: ["Legal AI", "Platform"],
       body: "Lawyers and staff use it to research with cited sources, analyze documents and draft their work. I built its voice dictation, its web search with citations, and the search across all the documents in a matter.",
+      diagram: {
+        title: "How matter search works",
+        steps: [
+          { by: "Person", text: "A lawyer asks about the documents in a matter" },
+          {
+            by: "Tool",
+            text: "pgvector similarity search, combined with PostgreSQL full-text search",
+          },
+          { by: "AI", text: "Claude or OpenAI answers, through one shared tool schema" },
+          { by: "Person", text: "The lawyer checks the answer against the cited pages" },
+        ],
+      },
     },
     role: "One of 2 engineers",
     when: "May 2026 to present",
@@ -76,6 +94,15 @@ export const projects: Project[] = [
     row: {
       title: ["Phishing", "Email Triage"],
       body: "Does the first-pass review of reported emails. It checks DKIM, links and attachments against VirusTotal, and returns a risk assessment for a person to decide.",
+      diagram: {
+        title: "How a reported email is triaged",
+        steps: [
+          { by: "Person", text: "A staff member reports an email" },
+          { by: "Tool", text: "DKIM is checked, and links and attachments go to VirusTotal" },
+          { by: "AI", text: "A model writes a risk assessment" },
+          { by: "Person", text: "A person reads it and decides" },
+        ],
+      },
     },
     role: "Built it",
     when: "2026",
@@ -98,6 +125,15 @@ export const projects: Project[] = [
     row: {
       title: ["Clinical", "Feedback Helper"],
       body: "Helps nursing preceptors write structured feedback, built for BCIT's School of Health Sciences. It asks a follow-up only when feedback lacks a concrete example, and the preceptor reviews every summary.",
+      diagram: {
+        title: "How feedback gets written",
+        steps: [
+          { by: "Person", text: "A preceptor writes rough notes on a student" },
+          { by: "AI", text: "The agent asks a follow-up only if there is no concrete example" },
+          { by: "AI", text: "Notes are mapped to the four BCCNM Standards of Practice" },
+          { by: "Person", text: "The preceptor reviews the summary" },
+        ],
+      },
     },
     role: "Team and Technical Lead of 8",
     when: "Sept to Dec 2025",

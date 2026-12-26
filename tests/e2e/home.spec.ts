@@ -8,7 +8,7 @@ const ROW_LINK = { name: "Read how it was built" };
 
 test("starts with three rows and three tiles, and shows the rest on request", async ({ page }) => {
   const rows = page.locator("#work").getByRole("link", ROW_LINK);
-  const tiles = page.locator("#work li");
+  const tiles = page.locator("#work ul > li"); // the diagram steps are in ol
   await expect(rows).toHaveCount(3);
   await expect(tiles).toHaveCount(4); // three tiles and the button
   await page.getByRole("button", { name: "Show all 19 projects" }).click();

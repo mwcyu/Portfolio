@@ -173,7 +173,7 @@
 }
 
 .about {
-  padding: max(84px, 10vh) var(--pad) 0;
+  padding: max(84px, 10vh) var(--pad) 3vh;
   text-align: center;
 }
 .about h2 {

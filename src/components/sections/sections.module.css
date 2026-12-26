@@ -56,7 +56,7 @@
   margin: 0;
   grid-column: 1 / 6;
   aspect-ratio: 4 / 5;
-  overflow: hidden;
+  overflow: clip; /* unlike hidden, lets a tall diagram stretch the frame */
   position: relative;
 }
 .media {

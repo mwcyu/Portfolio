@@ -1,0 +1,50 @@
+/* in the flow of its frame, so long text makes the frame taller and is never cut off */
+.diagram {
+  --card: #0a1330;
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 9%;
+}
+.diagram .title {
+  align-self: flex-start;
+  margin: 0 0 16px;
+  padding: 6px 10px;
+  background: var(--card);
+  color: #fff;
+  font-size: var(--small);
+}
+.diagram ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.diagram li {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--card);
+  color: #fff;
+  line-height: 1.25;
+}
+.diagram .person {
+  background: #fff;
+  color: var(--card);
+}
+/* the line that joins a step to the one before it */
+.diagram li + li::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: 100%;
+  height: 20px;
+  border-left: 2px solid var(--card);
+}
+.by {
+  font-size: 12px;
+}

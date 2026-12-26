@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { Row } from "@/components/sections/Row";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import type { Section } from "@/content/types";
 
@@ -89,5 +90,22 @@ describe("SectionRenderer", () => {
       />,
     );
     expect(screen.getByRole("link", { name: "See the code" })).toHaveAttribute("href", "https://example.com");
+  });
+});
+
+describe("Row with a diagram", () => {
+  it("lists the steps as text and leaves the motif out of the artwork", () => {
+    const { container } = render(
+      <Row
+        art="hook"
+        title={["Phishing", "triage"]}
+        body="Body"
+        made="Python"
+        theme="night"
+        diagram={{ title: "How it works", steps: [{ by: "Person", text: "Someone reports it" }] }}
+      />,
+    );
+    expect(screen.getByRole("listitem")).toHaveTextContent("Someone reports it");
+    expect(container.querySelector('[data-art="hook"] path')).toBeNull();
   });
 });

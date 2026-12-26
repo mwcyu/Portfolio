@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Art } from "@/components/art/Art";
 import { CloudHero } from "@/components/hero/CloudHero";
-import { BigQuote } from "@/components/sections/BigQuote";
 import { ChapterHead } from "@/components/sections/ChapterHead";
 import { FactsRow } from "@/components/sections/FactsRow";
 import { ListBlock } from "@/components/sections/ListBlock";
@@ -259,20 +258,13 @@ export function OnePage() {
             About
           </Reveal>
           <p>
-            I started at Harper Grey LLP in January 2026 as an IT Support Technician. In May 2026 I
-            began work on the firm&apos;s Legal AI Platform with one other engineer.
-          </p>
-          <p className="muted">
-            Working closely with staff and lawyers taught me what end users need and will use. It is
-            why I build tools that solve their day-to-day issues.
+            I started at Harper Grey LLP in January 2026 as an IT Support Technician, and began work
+            on its Legal AI Platform that May. Working closely with staff and lawyers taught me what
+            people need and will use, so I design and build AI automation by talking with them and
+            listening to their pain points.
           </p>
         </div>
       </section>
-      <BigQuote
-        theme="night-deep"
-        text="Designing and building AI automation based on talking with people and listening to their pain points."
-        caption="Why I build"
-      />
       <ListBlock
         theme="night-deep"
         title="Experience"
@@ -320,8 +312,7 @@ export function OnePage() {
         items={[
           {
             term: "AI and LLM",
-            detail:
-              "Claude API, OpenAI API, MCP, RAG (pgvector), LangGraph, n8n, prompt caching, Claude Code",
+            detail: "Claude API, OpenAI API, MCP, RAG (pgvector), LangGraph, n8n, Claude Code",
           },
           {
             term: "Machine learning and data",
@@ -332,17 +323,13 @@ export function OnePage() {
             detail: "Python, TypeScript, Node.js, Next.js, React, Flask, PostgreSQL",
           },
           {
-            term: "Automation and Microsoft cloud",
+            term: "Automation and IT",
             detail:
-              "PowerShell, Microsoft Graph API, Azure Automation, Logic Apps, Power Apps, Entra ID, Intune",
+              "PowerShell, Microsoft Graph API, Azure Automation, Logic Apps, Power Apps, Freshservice, PDQ Deploy",
           },
           {
             term: "Infrastructure and DevOps",
             detail: "Linux, Docker, Proxmox VE, NGINX, Jenkins, GitHub Actions",
-          },
-          {
-            term: "IT support",
-            detail: "Freshservice, PDQ Deploy, laptop imaging, SOPs and knowledge base articles",
           },
         ]}
       />
