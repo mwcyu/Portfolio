@@ -1,3 +1,4 @@
+/* sections with a menu link keep at least 84px on top, so the fixed header never covers their title */
 /* statement and chapter head: hairline, serif title, short paragraph, all centred */
 .statement {
   padding: 22vh var(--pad) 16vh;
@@ -13,7 +14,7 @@
 }
 
 .chapterHead {
-  padding: 18vh var(--pad) 10vh;
+  padding: max(84px, 10vh) var(--pad) 5vh;
   text-align: center;
 }
 .chapterHead h2 {
@@ -27,7 +28,7 @@
 
 /* facts row */
 .facts {
-  padding: 4vh var(--pad) 12vh;
+  padding: 2vh var(--pad) 4vh;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--gap);
@@ -48,7 +49,7 @@
 
 /* zig-zag content row */
 .row {
-  padding-block: 9vh;
+  padding-block: 4vh;
   align-items: center;
 }
 .figure {
@@ -112,7 +113,7 @@
 
 /* list block */
 .list {
-  padding: 6vh var(--pad) 12vh;
+  padding: 3vh var(--pad) 4vh;
 }
 .list :is(h2, h3) {
   font: 500 var(--h5) / 1.2 var(--sans);
@@ -238,7 +239,7 @@
 
 /* big quote and lead paragraph: large sans with a hanging first-line indent */
 .quote {
-  padding: 14vh var(--pad) 16vh;
+  padding: 7vh var(--pad);
 }
 .quote figure {
   margin: 0;
@@ -280,7 +281,7 @@
 
 /* closing call to action */
 .cta {
-  padding: 24vh var(--pad) 22vh;
+  padding: max(84px, 10vh) var(--pad) 8vh;
   text-align: center;
 }
 .cta h2 {
