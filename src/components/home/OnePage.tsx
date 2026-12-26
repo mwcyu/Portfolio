@@ -135,18 +135,14 @@ export function OnePage() {
           <p>
             I&apos;m one of two engineers building the Legal AI Platform at Harper Grey LLP, a
             280-person law firm in Vancouver. I built its voice dictation, its web search with
-            citations, and its search across all the documents in a matter.
+            citations, and its search across all the documents in a matter. My job title is IT
+            Support Technician.
           </p>
           <p className="muted">
-            I got into AI engineering in 2025, leading a student team that built an assistant for
-            nursing preceptors at BCIT. I saw how AI could help people day to day, and I wanted to
-            know how it works: how a model can tell a good answer from a vague one, query a
-            database, or call another model.
+            I also support the people who use it, so I hear first when something doesn&apos;t work.
+            That is how voice dictation and dark mode got built: lawyers asked for them.
           </p>
-          <p>
-            I joined Harper Grey as an IT Support Technician in January 2026 and began building its
-            AI platform that May. I&apos;m looking for AI engineer roles from January 2027.
-          </p>
+          <p>I&apos;m looking for AI engineer roles from January 2027.</p>
           <p className={s.aboutLinks}>
             <a className="ul" href={`mailto:${site.email}`}>
               Email me
