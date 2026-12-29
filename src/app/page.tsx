@@ -28,7 +28,12 @@ export default function Home() {
         <PageTheme theme="night" />
         <OnePage />
       </Main>
-      <SiteFooter title="Get in touch" id="contact" theme="night-deep" />
+      <SiteFooter
+        title="What do the people you support keep asking for?"
+        text="I am open to AI automation developer roles and contract work. If you run an office and want to talk through a process, email me."
+        id="contact"
+        theme="night-deep"
+      />
     </>
   );
 }

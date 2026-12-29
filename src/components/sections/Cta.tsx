@@ -3,15 +3,16 @@ import { site } from "@/content/site";
 import { Reveal } from "@/motion/Reveal";
 import styles from "./sections.module.css";
 
-type Props = { title: string; id?: string; theme: ThemeKey };
+type Props = { title: string; text?: string; id?: string; theme: ThemeKey };
 
-export function Cta({ title, id, theme }: Props) {
+export function Cta({ title, text, id, theme }: Props) {
   return (
     <section className={styles.cta} id={id} data-theme={theme}>
       <div className="hairline" />
       <Reveal as="h2" className="serif">
         {title}
       </Reveal>
+      {text && <p className="muted">{text}</p>}
       <div className={styles.links}>
         <a className="ul" href={`mailto:${site.email}`}>
           Email me

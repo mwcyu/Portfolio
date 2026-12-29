@@ -85,16 +85,20 @@ export function CloudHero() {
         ))}
         <div className={styles.ground} />
         <div className={styles.copy}>
+          <p className={`wide ${styles.labels}`}>
+            <span>AI automation developer</span>
+            <span className={styles.dash} aria-hidden="true" />
+            <span>Hackathon winner</span>
+          </p>
           <h1 id="hero-name" className="serif">
             {site.name}
           </h1>
           <Reveal as="p" className={`serif ${styles.statement}`}>
-            I build AI tools and automation for a law firm, starting from the problems people bring
-            me in IT support.
+            I build AI tools that real people use every day.
           </Reveal>
           <p className={styles.ctas}>
             <a className="ul" href="#work">
-              See the work
+              See my work
             </a>
             <a className="ul" href="#contact">
               Contact me

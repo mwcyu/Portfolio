@@ -51,6 +51,45 @@ section {
   transition: background-color 0.8s var(--ease);
 }
 
+/* the home page's star field: it stays put while the page scrolls over it */
+[data-stars] {
+  position: fixed;
+  inset: 0 0 -35vh; /* the spare height is how far it can drift while the page scrolls */
+  will-change: transform;
+  z-index: -1;
+  overflow: hidden;
+  /* the picture's black sky drops out, so the stars sit on the page's own night blue */
+  mix-blend-mode: screen;
+  opacity: 0.45; /* a little quieter, so small text over the dust band stays easy to read */
+  pointer-events: none;
+}
+/* the picture itself, a little larger than its frame, wanders slowly on its own */
+[data-stars] > div {
+  position: absolute;
+  inset: -4% -5%;
+  background: center / cover no-repeat;
+  will-change: transform;
+  animation: stars-drift 90s ease-in-out infinite alternate;
+}
+@keyframes stars-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0);
+  }
+}
+/* the page colour stays on html, so the stars show through the body and every section */
+/* over the stars, small grey text is a little larger and brighter */
+html:has([data-stars]) body {
+  --muted: #cdd4ec;
+  --small: max(15px, calc(1vw * var(--s)));
+}
+html:has([data-stars]) body,
+html:has([data-stars]) section {
+  background: transparent;
+}
+
 .sr {
   position: absolute;
   width: 1px;

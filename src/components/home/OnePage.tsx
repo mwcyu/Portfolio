@@ -5,48 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Art } from "@/components/art/Art";
 import { CloudHero } from "@/components/hero/CloudHero";
-import { ChapterHead } from "@/components/sections/ChapterHead";
-import { FactsRow } from "@/components/sections/FactsRow";
-import { ListBlock } from "@/components/sections/ListBlock";
 import { Row } from "@/components/sections/Row";
 import { projects, SELECTED, TRACKS, type Project } from "@/content/projects";
-import { ScrollTrigger } from "@/motion/gsap";
+import { gsap, MOTION, ScrollTrigger, useGSAP } from "@/motion/gsap";
 import { Parallax } from "@/motion/Parallax";
 import { Reveal } from "@/motion/Reveal";
 import s from "./OnePage.module.css";
-
-const steps = [
-  [
-    "Start from the people",
-    "I am the first person staff call, so I see what slows them down. I resolve 20+ tickets a day.",
-    "legal-ai",
-    "Voice dictation and dark mode in the Legal AI Platform both came from lawyers asking for them.",
-  ],
-  [
-    "Pick the right tool",
-    "Scripts and workflow tools for rule-based work. AI where the work needs an intelligence layer.",
-    "mailbox",
-    "The mailbox tool moved from Power Automate to Logic Apps so staff need no premium licence.",
-  ],
-  [
-    "Build with AI on top of fundamentals",
-    "I build with Claude Code every day: refine the idea, write a specification, write the tests before the code, and review the code until I understand it.",
-    "fileshare",
-    "The file share migration tool was written mostly with Claude Code and Cursor under my direction.",
-  ],
-  [
-    "Verify before trusting it",
-    "An AI that works once has not been proven, because its answers vary from run to run.",
-    "clinical",
-    "The feedback assistant was tested on 120 scenarios, each run 3 times, and with 25+ people.",
-  ],
-  [
-    "Hand it over",
-    "Someone else has to be able to run it. I write SOPs, knowledge base articles and user guides for the automations I build.",
-    "servicedesk",
-    "I showed Central Services how to customize Freshservice themselves.",
-  ],
-];
+import stars from "./stars.webp";
 
 function Tag({ p }: { p: Project }) {
   return (
@@ -58,6 +23,54 @@ function Tag({ p }: { p: Project }) {
     </span>
   );
 }
+
+// label, main line, detail
+type Sheet = [string, [string, string, string?][]];
+const SHEETS: Sheet[] = [
+  [
+    "Experience",
+    [
+      [
+        "Jan 2026 to present",
+        "Harper Grey LLP, IT Support Technician",
+        "20+ tickets a day for a 280-person firm, 60+ laptops imaged and deployed, and the tools on this page.",
+      ],
+      [
+        "Sept 2025 to present",
+        "BCIT Learning Commons, Peer Tutor",
+        "About 30 students in Linux, networking, Git and programming.",
+      ],
+      ["Jan to May 2025", "Private Python Tutor", "Students' grades rose by up to 30%."],
+      [
+        "Education",
+        "BCIT, Computer Information Technology diploma",
+        "December 2026. GPA 95%. Microsoft Certified: Azure Fundamentals, June 2025.",
+      ],
+      [
+        "Awards",
+        "1st place, Red Team DefTech Hackathon, Vancouver",
+        "National Grand Finalist, 2026. 3rd of 12, BCIT ISSP Project Expo, 2025.",
+      ],
+      [
+        "Languages",
+        "English and Cantonese (fluent), Mandarin (conversational), Chinese (read and write).",
+      ],
+    ],
+  ],
+  [
+    "Skills",
+    [
+      ["AI and LLM", "Claude API, OpenAI API, MCP, RAG (pgvector), LangGraph, n8n, Claude Code"],
+      ["Machine learning and data", "scikit-learn, PyTorch, pandas, NumPy, Tableau, Power BI, SQL"],
+      ["Software", "Python, TypeScript, Node.js, Next.js, React, Flask, PostgreSQL"],
+      [
+        "Automation and IT",
+        "PowerShell, Microsoft Graph API, Azure Automation, Logic Apps, Power Apps, Freshservice, PDQ Deploy",
+      ],
+      ["Infrastructure and DevOps", "Linux, Docker, Proxmox VE, NGINX, Jenkins, GitHub Actions"],
+    ],
+  ],
+];
 
 const inTrack = (t: string) =>
   t === SELECTED
@@ -71,6 +84,32 @@ export function OnePage() {
   const dialog = useRef<HTMLDialogElement>(null);
 
   const wall = useRef<HTMLUListElement>(null);
+  const sky = useRef<HTMLDivElement>(null);
+  const intro = useRef<HTMLElement>(null);
+  // the star field is taller than the screen and drifts up by the spare height over the whole page
+  useGSAP(() => {
+    // full strength behind the hero and the contact block, faint behind the text in between
+    const stars = sky.current!.firstElementChild;
+    const fade = (trigger: Element | string) => ({
+      trigger,
+      start: "top bottom",
+      end: "top 40%",
+      scrub: true,
+    });
+    gsap.to(stars, { opacity: 0.25, ease: "none", scrollTrigger: fade(intro.current!) });
+    gsap.fromTo(
+      stars,
+      { opacity: 0.25 },
+      { opacity: 1, ease: "none", immediateRender: false, scrollTrigger: fade("#contact") },
+    );
+    gsap.matchMedia().add(MOTION, () => {
+      gsap.to(sky.current, {
+        y: () => window.innerHeight - sky.current!.offsetHeight,
+        ease: "none",
+        scrollTrigger: { start: 0, end: "max", scrub: 0.6, invalidateOnRefresh: true },
+      });
+    });
+  });
   // true when opening a project added a history entry, so closing can step back over it
   const pushed = useRef(false);
 
@@ -125,26 +164,29 @@ export function OnePage() {
 
   return (
     <>
+      {/* a fixed star field behind the whole page; globals.css makes the sections see-through for it */}
+      <div ref={sky} data-stars="" aria-hidden="true">
+        <div style={{ backgroundImage: `url(${stars.src})` }} />
+      </div>
       <CloudHero />
-      <section className={s.intro} data-theme="night">
+      <section id="about" ref={intro} className={s.about} data-theme="night">
+        <Reveal as="h2" className="serif">
+          I design and build AI automation by talking with the people who will use it.
+        </Reveal>
         <p>
-          In my first year as an IT Support Technician at Harper Grey LLP, a 280-person law firm in
-          Vancouver, I shipped 9 internal tools. The main one is a legal AI platform I co-built with
-          one other engineer.
+          I started at Harper Grey LLP in January 2026 as an IT Support Technician, and began work
+          on its Legal AI Platform that May. Working closely with staff and lawyers taught me what
+          people need and will use, so I listen to their pain points first.
         </p>
       </section>
-      <FactsRow
-        theme="night"
-        items={[
-          { value: "9", label: "internal tools shipped in my first year" },
-          { value: "100+", label: "people use the Legal AI Platform each month" },
-          { value: "~390", label: "hours saved by one migration tool" },
-          { value: "1st", label: "Red Team DefTech Hackathon, Vancouver" },
-        ]}
-      />
 
       <div id="work">
-        <ChapterHead theme="night" title="Work" text="Open any project to read how it was built." />
+        <section className={s.head} data-theme="night">
+          <Reveal as="h2" className="serif">
+            Featured work
+          </Reveal>
+          <p className="muted">Open any project to read how it was built.</p>
+        </section>
         <section className={s.filterBar} data-theme="night">
           <div className={s.filters} role="group" aria-label="Filter projects">
             {TRACKS.map((t) => (
@@ -229,110 +271,30 @@ export function OnePage() {
         </section>
       </div>
 
-      <ChapterHead
-        theme="night"
-        title="How I work"
-        text="Five steps. Each example opens the project where it happened."
-      />
-      <section className={s.steps} data-theme="night">
-        <ol>
-          {steps.map(([title, text, id, example], i) => (
-            <li key={title}>
-              <span className={s.num}>{i + 1}</span>
-              <div>
-                <h3>{title}</h3>
-                <p className="muted">{text}</p>
-              </div>
-              <button type="button" onClick={(e) => open(id, e.currentTarget)}>
-                {example} <span className="ul">Open it</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="about" className={s.about} data-theme="night-deep">
-        <div>
-          <div className="hairline" />
+      {SHEETS.map(([title, rows]) => (
+        <section
+          key={title}
+          id={title.toLowerCase()}
+          className={s.sheet}
+          data-theme="night-deep"
+          data-island={title}
+        >
           <Reveal as="h2" className="serif">
-            About
+            {title}
           </Reveal>
-          <p>
-            I started at Harper Grey LLP in January 2026 as an IT Support Technician, and began work
-            on its Legal AI Platform that May. Working closely with staff and lawyers taught me what
-            people need and will use, so I design and build AI automation by talking with them and
-            listening to their pain points.
-          </p>
-        </div>
-      </section>
-      <ListBlock
-        theme="night-deep"
-        title="Experience"
-        items={[
-          {
-            term: "Harper Grey LLP, IT Support Technician",
-            detail:
-              "Jan 2026 to present. 20+ tickets a day for a 280-person firm, 60+ laptops imaged and deployed, and the tools on this page.",
-          },
-          {
-            term: "BCIT Learning Commons, Peer Tutor",
-            detail:
-              "Sept 2025 to present. About 30 students in Linux, networking, Git and programming.",
-          },
-          {
-            term: "Private Python Tutor",
-            detail: "Jan to May 2025. Students' grades rose by up to 30%.",
-          },
-        ]}
-      />
-      <ListBlock
-        theme="night-deep"
-        title="Education and awards"
-        items={[
-          {
-            term: "Education",
-            detail:
-              "BCIT, Computer Information Technology diploma, December 2026. GPA 95%. Microsoft Certified: Azure Fundamentals, June 2025.",
-          },
-          {
-            term: "Awards",
-            detail:
-              "1st place, Red Team DefTech Hackathon, Vancouver, and national Grand Finalist, 2026. 3rd of 12, BCIT ISSP Project Expo, 2025.",
-          },
-          {
-            term: "Languages",
-            detail:
-              "English and Cantonese (fluent), Mandarin (conversational), Chinese (read and write).",
-          },
-        ]}
-      />
-      <ListBlock
-        theme="night-deep"
-        title="Skills"
-        items={[
-          {
-            term: "AI and LLM",
-            detail: "Claude API, OpenAI API, MCP, RAG (pgvector), LangGraph, n8n, Claude Code",
-          },
-          {
-            term: "Machine learning and data",
-            detail: "scikit-learn, PyTorch, pandas, NumPy, Tableau, Power BI, SQL",
-          },
-          {
-            term: "Software",
-            detail: "Python, TypeScript, Node.js, Next.js, React, Flask, PostgreSQL",
-          },
-          {
-            term: "Automation and IT",
-            detail:
-              "PowerShell, Microsoft Graph API, Azure Automation, Logic Apps, Power Apps, Freshservice, PDQ Deploy",
-          },
-          {
-            term: "Infrastructure and DevOps",
-            detail: "Linux, Docker, Proxmox VE, NGINX, Jenkins, GitHub Actions",
-          },
-        ]}
-      />
+          <dl>
+            {rows.map(([label, main, detail]) => (
+              <div key={label}>
+                <dt className="muted">{label}</dt>
+                <dd>
+                  <span className="serif">{main}</span>
+                  {detail && <span className="muted">{detail}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
 
       {/* native modal dialog: traps focus, Esc closes, page behind goes inert; data-lenis-prevent lets it scroll */}
       <dialog

@@ -70,14 +70,14 @@ const homeSections: Section[] = [
 
 export const site = {
   name: "Marco Yu",
-  role: "AI automation engineer",
+  role: "AI automation developer",
   email: "mwc.yu@outlook.com",
   github: "https://github.com/mwcyu",
   linkedin: "https://linkedin.com/in/mwcyu",
   // shortcut: no résumé link is shown while this is empty; set it to "/resume.pdf" once the PDF is in public/.
   resume: "",
   description:
-    "Marco Yu, AI automation engineer in Richmond, BC. AI tools and automations for a 280-person law firm in Vancouver.",
+    "Marco Yu, AI automation developer in Richmond, BC. AI tools and automations for a 280-person law firm in Vancouver.",
   // one line under the role on the share image (opengraph-image.tsx)
   shareLine: "AI tools and automations for a 280-person law firm.",
   // the year is the build year: the site is static

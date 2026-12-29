@@ -8,8 +8,8 @@ import { site } from "@/content/site";
 import styles from "./Island.module.css";
 
 const LINKS = [
-  { id: "work", title: "Work" },
   { id: "about", title: "About" },
+  { id: "work", title: "Work" },
   { id: "contact", title: "Contact" },
 ];
 
@@ -23,6 +23,7 @@ export function Island() {
   const [down, setDown] = useState(false);
   const [held, setHeld] = useState(false); // opened by hover, tap or keyboard while scrolled down
   const [current, setCurrent] = useState<string>();
+  const [here, setHere] = useState<string>(); // what the small pill says: the section on screen
   const [heroName, setHeroName] = useState(pathname === "/"); // the hero is showing the name already
   const small = down && !held;
 
@@ -44,6 +45,10 @@ export function Island() {
           return section && section.getBoundingClientRect().top <= line;
         })?.id,
       );
+      const passed = [
+        ...document.querySelectorAll<HTMLElement>("[data-island], #work, #about, #contact"),
+      ].findLast((el) => el.getBoundingClientRect().top <= line);
+      setHere(passed && (passed.dataset.island ?? LINKS.find(({ id }) => id === passed.id)?.title));
       const name = document.getElementById("hero-name");
       setHeroName(!!name && name.getBoundingClientRect().bottom > 0);
 
@@ -72,7 +77,7 @@ export function Island() {
     return () => observer.disconnect();
   }, [small]);
 
-  const label = LINKS.find(({ id }) => id === current)?.title ?? site.name;
+  const label = here ?? site.name;
 
   return (
     <header>

@@ -54,15 +54,13 @@ export const projects: Project[] = [
       ),
       S(
         "Decisions",
-        "I tested RAGFlow for matter-wide search. The results were strong, but it needed too much computing power to run full time, so we built the parts we needed into the platform's own search.",
+        "I tested RAGFlow for matter-wide search. The results were strong, but it needed too much computing power to run full time, so we built the parts we needed into the platform's own search. Lawyers were using the dictation built into Edge, and it was not accurate enough, so I built dictation into the platform on OpenAI's real-time transcription.",
       ),
       S(
         "Result",
         "100+ people use it each month and 280 have access. More than 30 lawyers use voice dictation. The provider layer has about 100% test coverage.",
       ),
     ],
-    lesson:
-      "Browser voice dictation was not good enough in the pilot, so I rebuilt it on OpenAI's real-time transcription API.",
     stack:
       "TypeScript, Node.js, Express, Next.js, React, Claude API, OpenAI Responses API, MCP, WebSockets, PostgreSQL with pgvector, NGINX",
   },

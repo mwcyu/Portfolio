@@ -11,7 +11,11 @@ import { site, siteUrl } from "@/content/site";
 import { SmoothScroll } from "@/motion/SmoothScroll";
 import { ThemeObserver } from "@/motion/ThemeObserver";
 
-const sans = Google_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans" });
+const sans = Google_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-sans",
+});
 const serif = Fraunces({ subsets: ["latin"], axes: ["opsz"], variable: "--font-serif" });
 const wide = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-wide" });
 

@@ -1,6 +1,6 @@
 .hero {
   --h: max(600px, 100svh);
-  height: calc(var(--h) * 2.5); /* the extra height is how long the flight lasts */
+  height: calc(var(--h) * 1.7); /* the extra height is how long the flight lasts */
   color: #fff; /* the art stays dark whatever the page theme does */
 }
 .stage {
@@ -33,7 +33,7 @@
 }
 .copy {
   position: absolute;
-  inset: 24% var(--pad) auto;
+  inset: 20% var(--pad) auto;
   isolation: isolate;
   text-align: center;
 }
@@ -42,13 +42,28 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -14% 0 -34%;
+  inset: -34% 0 -34%;
   background: radial-gradient(
     closest-side,
     rgba(5, 9, 28, 0.8),
     rgba(5, 9, 28, 0.6) 58%,
     transparent
   );
+}
+/* the two labels a visitor should leave with, small so the name stays the only large thing */
+.labels {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 3vh;
+  color: #f0c39c;
+  text-shadow: 0 0 12px rgba(5, 9, 28, 0.9);
+}
+.dash {
+  width: 40px;
+  height: 1px;
+  background: currentColor;
 }
 .copy h1 {
   margin: 0;
@@ -81,6 +96,12 @@
   bottom: 5px;
 }
 @media (max-width: 650px) {
+  .labels {
+    gap: 10px;
+  }
+  .dash {
+    width: 20px;
+  }
   .copy h1 {
     font-size: 23.5vw;
   }
