@@ -15,12 +15,16 @@ const UPRIGHT = "(max-aspect-ratio: 1/1)";
 const props = (src: StaticImageData, sizes: string, quality = 75) =>
   getImageProps({ src, sizes, quality, alt: "", loading: "eager" }).props;
 
-// upright screens get their own pictures; the wide ring asks for extra pixels because it is enlarged
+// upright screens get their own pictures. Sharp screens
+// ask for fewer pixels than they have: the pictures are soft, and full size is over 2 MB
 const sky = {
-  wide: props(skyWide, "max(100vw, 178vh)", 90),
+  wide: props(skyWide, "(min-resolution: 1.5dppx) max(60vw, 105vh), max(100vw, 178vh)", 90),
   tall: props(skyTall, "max(100vw, 75vh)", 90),
 };
-const ring = { wide: props(ringWide, "150vw"), tall: props(ringTall, "100vw") };
+const ring = {
+  wide: props(ringWide, "(min-resolution: 1.5dppx) 60vw, 100vw"),
+  tall: props(ringTall, "100vw"),
+};
 
 /**
  * Back to front. Each ring starts smaller than the one in front, which hides its outer edge, and

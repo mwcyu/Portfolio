@@ -92,6 +92,8 @@ export function OnePage() {
     show(id);
   };
   const onClose = () => {
+    // the event arrives late: a quick Back then Forward has already opened the dialog again
+    if (dialog.current?.open) return;
     setOpenId(null);
     if (inHash()) {
       if (pushed.current) window.history.back();
@@ -274,6 +276,7 @@ export function OnePage() {
       <div id="experience" className={s.background}>
         <ListBlock
           theme="night-deep"
+          heading="h2"
           title="Experience"
           items={[
             {
@@ -299,6 +302,7 @@ export function OnePage() {
         />
         <ListBlock
           theme="night-deep"
+          heading="h2"
           title="Education and awards"
           items={[
             {
@@ -320,6 +324,7 @@ export function OnePage() {
         />
         <ListBlock
           theme="night-deep"
+          heading="h2"
           title="Skills"
           items={[
             {

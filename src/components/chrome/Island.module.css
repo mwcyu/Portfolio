@@ -77,6 +77,12 @@
   letter-spacing: -0.03em;
   font-variation-settings: "opsz" 144;
 }
+/* four links fill a phone's width */
+@media (max-width: 480px) {
+  .full .name {
+    display: none;
+  }
+}
 .now {
   display: inline-flex;
   align-items: center;
