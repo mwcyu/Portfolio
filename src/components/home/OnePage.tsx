@@ -3,7 +3,6 @@
 // The home page: all work on one page, every project opens in a dialog with its own address (/#legal-ai).
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { Art } from "@/components/art/Art";
 import { CloudHero } from "@/components/hero/CloudHero";
 import { ChapterHead } from "@/components/sections/ChapterHead";
 import { FactsRow } from "@/components/sections/FactsRow";
@@ -12,6 +11,7 @@ import { Row } from "@/components/sections/Row";
 import { projects, SELECTED, TRACKS, type Project } from "@/content/projects";
 import { site } from "@/content/site";
 import { ScrollTrigger } from "@/motion/gsap";
+import { LivingArt } from "@/motion/LivingArt";
 import { Parallax } from "@/motion/Parallax";
 import { Reveal } from "@/motion/Reveal";
 import s from "./OnePage.module.css";
@@ -198,7 +198,7 @@ export function OnePage() {
               made={p.stack}
               link={{ href: `#${p.id}`, label: "Read how it was built" }}
               alt={i % 2 === 1}
-              theme="night"
+              live
             />
           ))}
         </div>
@@ -214,11 +214,11 @@ export function OnePage() {
                   {p.id === "legal-ai" ? (
                     <span className={s.tileArt}>
                       <Parallax variant="row" className={s.media}>
-                        <Art kind={p.art} className={s.fill} />
+                        <LivingArt kind={p.art} className={s.fill} />
                       </Parallax>
                     </span>
                   ) : (
-                    <Art kind={p.art} className={s.tileArt} />
+                    <LivingArt kind={p.art} className={s.tileArt} />
                   )}
                   <span className={s.tileTitle}>{p.title}</span>
                   {p.id === "legal-ai" ? (
@@ -252,11 +252,11 @@ export function OnePage() {
       </div>
 
       <ChapterHead
-        theme="night"
+        theme="sky-violet"
         title="How I work"
         text="Five steps. Each example opens the project where it happened."
       />
-      <section className={s.steps} data-theme="night">
+      <section className={s.steps} data-theme="sky-violet">
         <ol>
           {steps.map(([title, text, id, example], i) => (
             <li key={title}>
@@ -275,7 +275,7 @@ export function OnePage() {
 
       <div id="experience" className={s.background}>
         <ListBlock
-          theme="night-deep"
+          theme="sky-plum"
           heading="h2"
           title="Experience"
           items={[
@@ -301,7 +301,7 @@ export function OnePage() {
           ]}
         />
         <ListBlock
-          theme="night-deep"
+          theme="sky-plum"
           heading="h2"
           title="Education and awards"
           items={[
@@ -323,7 +323,7 @@ export function OnePage() {
           ]}
         />
         <ListBlock
-          theme="night-deep"
+          theme="sky-plum"
           heading="h2"
           title="Skills"
           items={[

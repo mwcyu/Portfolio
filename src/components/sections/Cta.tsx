@@ -1,13 +1,15 @@
+import type { ReactNode } from "react";
 import type { ThemeKey } from "@/content/types";
 import { site } from "@/content/site";
 import { Reveal } from "@/motion/Reveal";
 import styles from "./sections.module.css";
 
-type Props = { title: string; id?: string; theme: ThemeKey };
+type Props = { title: string; id?: string; theme: ThemeKey; backdrop?: ReactNode };
 
-export function Cta({ title, id, theme }: Props) {
+export function Cta({ title, id, theme, backdrop }: Props) {
   return (
-    <section className={styles.cta} id={id} data-theme={theme}>
+    <section className={`${styles.cta} ${backdrop ? styles.scene : ""}`} id={id} data-theme={theme}>
+      {backdrop}
       <div className="hairline" />
       <Reveal as="h2" className="serif">
         {title}

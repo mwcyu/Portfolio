@@ -2,6 +2,7 @@
   position: relative;
   overflow: hidden;
   background: #888;
+  isolation: isolate;
 }
 
 .art svg {
@@ -10,4 +11,11 @@
   width: 100%;
   height: 100%;
   display: block;
+}
+
+/* a layer of its own: the noise is slow to draw, and must not be redrawn while the motif moves */
+.art .grain {
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  will-change: transform;
 }

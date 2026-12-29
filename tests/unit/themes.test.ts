@@ -3,7 +3,8 @@ import { themes } from "@/lib/themes";
 import type { ThemeKey } from "@/content/types";
 
 const ALL_KEYS: ThemeKey[] = [
-  "night", "night-deep", "home-dark", "home-light", "hg-dark", "hg-light", "co-dark", "co-light",
+  "night", "night-deep", "sky-pages", "sky-hook", "sky-bubble", "sky-violet", "sky-plum", "sky-dawn",
+  "home-dark", "home-light", "hg-dark", "hg-light", "co-dark", "co-light",
   "sh-dark", "sh-light", "ab-dark", "ab-light", "grey",
 ];
 

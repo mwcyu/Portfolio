@@ -288,6 +288,12 @@
   margin: 0 auto;
   max-width: 11em;
 }
+/* a call to action with a picture behind it: the words at the top, the view below */
+.scene {
+  isolation: isolate;
+  overflow: clip;
+  min-height: max(520px, calc(100svh - 140px)); /* leaves room for the footer, so the page ends on the whole view */
+}
 .links {
   margin-top: 56px;
   display: flex;
@@ -322,6 +328,10 @@
 }
 
 @media (max-width: 650px) {
+  .scene .links {
+    margin-top: 28px;
+    row-gap: 14px;
+  }
   .figure,
   .alt .figure,
   .small .figure,

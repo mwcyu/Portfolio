@@ -1,0 +1,26 @@
+.sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  background: linear-gradient(transparent 25%, #ffdcae 85%);
+}
+.sun {
+  --size: min(34vh, 38vw, 420px);
+  position: absolute;
+  left: calc(50% - var(--size) / 2);
+  bottom: 9%;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff1d6;
+}
+.ridge {
+  position: absolute;
+  /* wider than a phone, so the mountains are cropped there and not squeezed into spikes */
+  --width: max(100%, 1000px);
+  left: calc(50% - var(--width) / 2);
+  bottom: -1px; /* no hairline between the mountains and the footer under them */
+  width: var(--width);
+  height: 34%;
+}

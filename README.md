@@ -24,7 +24,8 @@ The résumé at `/resume.pdf` is `src/content/resume.pdf`. Replace that file to 
 
 ## Where things are
 
-- `src/motion/` holds all animation (GSAP via `useGSAP`, Lenis smooth scroll, theme switching). It is the only place with scroll or animation logic.
+- `src/motion/` holds all animation (GSAP via `useGSAP`, Lenis smooth scroll, theme switching). It is the only place with scroll or animation logic. `artTimeline.ts` has the short animation each project's artwork plays; the parts it moves are marked `data-a` in `src/components/art/motifs.ts`.
+- `src/lib/themes.ts` holds the page colours. On the home page they follow the scroll from night to dawn: each section sets its own with `data-theme`, and a featured project sets it in `row.theme` in `projects.ts`.
 - `src/components/sections/` has one component per section type.
 - `src/components/chrome/` holds the fixed top bar, dock, menu, projects overlay and scroll ring.
 - `src/styles/tokens.css` holds the design tokens: the vw-based type scale multiplied by `--s` (1, 1.54 at ≤991px, 2.25 at ≤650px).

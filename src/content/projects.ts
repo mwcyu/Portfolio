@@ -1,5 +1,5 @@
 // Checked against the career wiki on 2026-12-25.
-import type { ArtKind } from "@/content/types";
+import type { ArtKind, ThemeKey } from "@/content/types";
 
 export type Project = {
   id: string;
@@ -9,8 +9,8 @@ export type Project = {
   art: ArtKind;
   /** the one line under the title on the work wall */
   result: string;
-  /** set on the projects that get a full row above the wall: the title in two lines, and a paragraph */
-  row?: { title: [string, string]; body: string };
+  /** set on the projects that get a full row above the wall: the title in two lines, a paragraph, and the page colour */
+  row?: { title: [string, string]; body: string; theme: ThemeKey };
   role: string;
   when?: string;
   summary: string;
@@ -32,6 +32,7 @@ export const projects: Project[] = [
     art: "pages",
     result: "100+ people use it each month",
     row: {
+      theme: "sky-pages",
       title: ["Legal AI", "Platform"],
       body: "Lawyers and staff use it to research, analyze documents and draft. It runs Claude and OpenAI models through one tool schema. I built the real-time voice dictation, the web search with citations, and the matter search, which combines pgvector with PostgreSQL full-text search and cites the page for every passage.",
     },
@@ -74,6 +75,7 @@ export const projects: Project[] = [
     art: "hook",
     result: "About 50 reported emails a week",
     row: {
+      theme: "sky-hook",
       title: ["Phishing", "Email Triage"],
       body: "A LangGraph workflow that does the first review of about 50 reported emails a week. It checks DKIM, links and attachments against VirusTotal and returns a risk assessment. A person makes the decision. It saves about 5 minutes on each email.",
     },
@@ -96,6 +98,7 @@ export const projects: Project[] = [
     art: "bubble",
     result: "About 100 sessions a month",
     row: {
+      theme: "sky-bubble",
       title: ["Clinical", "Feedback Helper"],
       body: "An AI agent that helps nursing preceptors at BCIT write structured feedback. I led the team of 8 and built the agent and its retrieval pipeline. Names are stripped before anything is stored, and we tested it on 120 scenarios, each run 3 times.",
     },
