@@ -339,6 +339,16 @@ export const projects: Project[] = [
     status: "In production",
     art: "badge",
     result: "30 minutes down to 3 for each new hire",
+    feature: {
+      title: "AD Onboarding",
+      quote: "New-hire setup was manual: about 30 minutes each, for 5 to 10 hires a month.",
+      body: "A Python form builds and checks the new hire’s details. PowerShell then creates the Active Directory account and groups, assigns the Microsoft 365 licence after checking that a seat is free, and sets up Teams telephony. Role templates come from the directory itself, and sign-in is MFA at runtime, so the tool stores no credentials.",
+      stats: [
+        ["30 → 3 min", "for each new hire"],
+        ["40+", "hires set up with it"],
+      ],
+      stack: "PowerShell, Microsoft Graph API, Python",
+    },
     role: "Built it",
     when: "2026",
     summary: "A tool that sets up a new hire's account, licence and phone from role templates.",
@@ -437,6 +447,17 @@ export const projects: Project[] = [
     status: "In production",
     art: "cluster",
     result: "Weekly KPI reports for the IT manager",
+    feature: {
+      title: "Freshservice service desk",
+      quote:
+        "IT ran its tickets on an older tool, and departments handed work to each other by email.",
+      body: "I configured Freshservice and migrated the service desk from InvGate, with workflow automations such as required fields before a ticket closes and automatic reopening when a requester replies. Then I rolled it out to Central Services and showed them how to customize it themselves.",
+      stats: [
+        ["2 h", "first-response SLA, reported weekly in Power BI"],
+        ["2", "departments on it: IT and Central Services"],
+      ],
+      stack: "Freshservice, Microsoft SQL Server, Power BI",
+    },
     role: "Configured, migrated and rolled out",
     when: "2026",
     summary:

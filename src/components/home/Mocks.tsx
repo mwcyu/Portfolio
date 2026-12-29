@@ -127,12 +127,76 @@ const clinical = (
   </div>
 );
 
+const onboarding = (
+  <div className={s.body}>
+    <p className={s.strong}>New hire setup</p>
+    <div className={s.fields}>
+      <div>
+        <span className={s.note}>New hire</span>
+        <span className={s.field}>Staff member</span>
+      </div>
+      <div>
+        <span className={s.note}>Role template</span>
+        <span className={s.field}>Assistant</span>
+      </div>
+    </div>
+    <div className={s.checks}>
+      {[
+        ["AD account and groups", "Created"],
+        ["Microsoft 365 licence", "Seat free, assigned"],
+        ["Teams phone", "Set up"],
+      ].map(([what, found], i) => (
+        <div key={what} className={i === 2 ? s.wideOnly : undefined}>
+          <span>{what}</span>
+          <span className={s.dim}>{found}</span>
+        </div>
+      ))}
+    </div>
+    <div className={`${s.split} ${s.done}`}>
+      <span className={s.applied}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ok)" strokeWidth="2">
+          <path d="M4 12l5 5L20 6" />
+        </svg>
+        Ready in about 3 minutes
+      </span>
+      <span className={`${s.go} ${s.wideOnly}`}>Run</span>
+    </div>
+  </div>
+);
+
+const servicedesk = (
+  <div className={s.body}>
+    <div className={s.split}>
+      <p className={s.strong}>Service desk · Open tickets</p>
+      <span className={`${s.note} ${s.wideOnly}`}>First response within 2 h</span>
+    </div>
+    <div className={s.checks}>
+      {[
+        ["Printer offline", "Responded in 12 min", false],
+        ["Laptop for a new hire", "Assigned", false],
+        ["Matter drive access", "Reopened: requester replied", true],
+      ].map(([what, found, hot], i) => (
+        <div key={what as string} className={i === 1 ? s.wideOnly : undefined}>
+          <span>{what}</span>
+          <span className={hot ? s.hot : s.dim}>{found}</span>
+        </div>
+      ))}
+    </div>
+    <div className={s.split}>
+      <span className={s.note}>Weekly report for the IT manager</span>
+      <span className={s.go}>Power BI</span>
+    </div>
+  </div>
+);
+
 // the colour each frame fades from, and the window inside it
 const MOCKS: Record<string, [string, ReactNode]> = {
   "legal-ai": ["#26336f", legal],
   phishing: ["#2e2350", phishing],
   mailbox: ["#1f4a52", mailbox],
   clinical: ["#3b2a4f", clinical],
+  ad: ["#2a3f5c", onboarding],
+  servicedesk: ["#3a3550", servicedesk],
 };
 
 export const hasMock = (id: string) => id in MOCKS;

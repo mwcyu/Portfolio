@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { IT_SUPPORT_PATH } from "@/content/paths";
 import { site } from "@/content/site";
 import styles from "./Island.module.css";
 
@@ -16,6 +17,8 @@ const LINKS = [
 ];
 // phones always show the small pill, and it opens into a list of the links; matches Island.module.css
 const PHONE = "(max-width: 650px)";
+// the versions of the one-page home: their links stay on the version that is open
+const ONE_PAGES = ["/", IT_SUPPORT_PATH];
 // until there is a file to download, the link goes to the contact block, where the résumé button will be
 const RESUME = site.resume || "/#contact";
 
@@ -109,6 +112,7 @@ export function Island() {
   }, [small]);
 
   const label = here ?? site.name;
+  const base = ONE_PAGES.includes(pathname) ? pathname : "/";
 
   return (
     <header>
@@ -160,7 +164,7 @@ export function Island() {
         </button>
         <div ref={full} className={styles.full}>
           {!heroName && (
-            <Link className={styles.name} href="/" aria-label={`${site.name}, home`}>
+            <Link className={styles.name} href={base} aria-label={`${site.name}, home`}>
               {site.name}
             </Link>
           )}
@@ -169,7 +173,7 @@ export function Island() {
             {LINKS.map(({ id, title }) => (
               <Link
                 key={id}
-                href={`/#${id}`}
+                href={`${base}#${id}`}
                 aria-current={id === current ? "location" : undefined}
               >
                 {title}
