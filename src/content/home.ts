@@ -23,6 +23,10 @@ export const home = {
     ],
     link: "Experience and education",
   },
+  // projects listed here come first on the work wall, in this order; the rest keep the order in projects.ts
+  order: [] as string[],
+  // the projects that get a full row with a mock screen; each needs a `feature` and a mock in Mocks.tsx
+  featured: ["legal-ai", "phishing", "mailbox", "clinical"],
   work: {
     title: "Work",
     text: "A platform people adopted, an LLM workflow, an automation with no AI in it, and an agent handed to another team. I pick the tool that fits each step.",
@@ -125,3 +129,6 @@ export const home = {
     place: "Richmond, BC",
   },
 };
+
+/** The copy one version of the one-page home needs: / uses `home`, /it-support uses `homeIt`. */
+export type HomeCopy = typeof home;

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { CloudHero } from "@/components/hero/CloudHero";
-import { home } from "@/content/home";
+import { home, type HomeCopy } from "@/content/home";
 import {
   projects,
   SELECTED,
@@ -35,13 +35,19 @@ function Status({ p }: { p: Project }) {
 
 const Arrow = () => <span aria-hidden="true">→</span>;
 
-const inTrack = (t: string) =>
+/** The projects in the order one version of the page shows them: its `order` first, then the rest. */
+const inOrder = (order: string[]) => [
+  ...order.map((id) => projects.find((p) => p.id === id)!),
+  ...projects.filter((p) => !order.includes(p.id)),
+];
+const inTrack = (all: Project[], t: string) =>
   t === SELECTED
-    ? projects.slice(0, SELECTED_COUNT)
-    : projects.filter((p) => t === "All" || p.tracks.includes(t));
+    ? all.slice(0, SELECTED_COUNT)
+    : all.filter((p) => t === "All" || p.tracks.includes(t));
 const inHash = () => projects.find((p) => `#${p.id}` === window.location.hash);
 
-export function OnePage() {
+export function OnePage({ copy = home }: { copy?: HomeCopy }) {
+  const all = inOrder(copy.order);
   const [track, setTrack] = useState(SELECTED);
   const [openId, setOpenId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -128,18 +134,21 @@ export function OnePage() {
     flushSync(() => setTrack("All"));
     wall.current!.querySelectorAll("button")[before]?.focus({ preventScroll: true });
   };
-  const shown = inTrack(track);
-  const rows = track === SELECTED || track === "All" ? shown.filter((p) => p.feature) : [];
+  const shown = inTrack(all, track);
+  const rows =
+    track === SELECTED || track === "All"
+      ? shown.filter((p) => p.feature && copy.featured.includes(p.id))
+      : [];
   const tiles = shown.filter((p) => !rows.includes(p));
   const m = projects.find((p) => p.id === openId) ?? projects[0];
   // Next steps through the filter's projects; with no filter picked, or for a project opened from
   // outside the filter, it steps through all of them
-  const list = track !== SELECTED && shown.includes(m) ? shown : projects;
+  const list = track !== SELECTED && shown.includes(m) ? shown : all;
   const next = list[(list.indexOf(m) + 1) % list.length];
   // filtering changes the page height, so the scroll-driven colours need new positions
   useEffect(() => ScrollTrigger.refresh(), [track]);
 
-  const { about, work, how, experience } = home;
+  const { about, work, how, experience } = copy;
 
   return (
     <>
@@ -147,11 +156,11 @@ export function OnePage() {
       <div ref={sky} data-stars="" aria-hidden="true">
         <div style={{ backgroundImage: `url(${stars.src})` }} />
       </div>
-      <CloudHero />
+      <CloudHero hero={copy.hero} />
       <div className={s.page} onClick={onProjectLink}>
         <section ref={intro} className={`${s.wrap} ${s.proof}`} aria-label="In numbers" data-theme="night">
           <ul>
-            {home.proof.map(([value, label]) => (
+            {copy.proof.map(([value, label]) => (
               <li key={label}>
                 <strong>{value}</strong>
                 <span className="muted">{label}</span>
@@ -203,7 +212,7 @@ export function OnePage() {
             <div className={s.filters} role="group" aria-label="Filter projects">
               {TRACKS.map((t) => (
                 <button key={t} type="button" aria-pressed={t === track} onClick={() => setTrack(t)}>
-                  {t === SELECTED ? t : `${t} (${inTrack(t).length})`}
+                  {t === SELECTED ? t : `${t} (${inTrack(all, t).length})`}
                 </button>
               ))}
             </div>

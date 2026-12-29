@@ -189,3 +189,33 @@ test("the header and contact section link to the résumé PDF", async ({
   expect(response.headers()["content-type"]).toBe("application/pdf");
   expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });
+
+test.describe("the IT support version", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/it-support");
+  });
+
+  test("leads with IT support and its own projects", async ({ page }) => {
+    await expect(page.getByText(/^IT support in Richmond, BC\./)).toBeVisible();
+    await expect(page.locator("#work article h3").first()).toHaveText("Mailbox Coverage");
+    await expect(page.getByText("Looking for IT support roles")).toBeAttached();
+  });
+
+  test("its island links stay on the page", async ({ page, isMobile }) => {
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    if (isMobile) await nav.getByRole("button", { name: "Marco Yu, open navigation" }).tap();
+    await nav.getByRole("link", { name: "Experience", exact: true }).click();
+    await expect(page).toHaveURL(/\/it-support#experience$/);
+    await expect(page.locator("#experience")).toBeInViewport();
+  });
+
+  test("opens a project in a dialog with its own address", async ({ page }) => {
+    const row = page.locator("#work article").filter({ hasText: "AD Onboarding" });
+    await row.getByRole("link", { name: "Read how it was built" }).click();
+    await expect(page).toHaveURL(/\/it-support#ad$/);
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("heading", { level: 2 })).toHaveText("AD Onboarding Automation");
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(/\/it-support$/);
+  });
+});

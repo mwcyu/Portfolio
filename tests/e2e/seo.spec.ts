@@ -27,7 +27,7 @@ test("home describes the person as structured data", async ({ page }) => {
 test("only the home page is offered to search engines", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-  for (const path of ["/legacy", "/harper-grey"]) {
+  for (const path of ["/legacy", "/harper-grey", "/it-support"]) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   }

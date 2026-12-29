@@ -2,7 +2,7 @@
 
 import { getImageProps, type StaticImageData } from "next/image";
 import { useRef } from "react";
-import { home } from "@/content/home";
+import { home, type HomeCopy } from "@/content/home";
 import { site } from "@/content/site";
 import { gsap, MOTION, useGSAP } from "@/motion/gsap";
 import { Reveal } from "@/motion/Reveal";
@@ -38,7 +38,7 @@ const RINGS = [
 ];
 
 /** The home hero: the page stays put while scrolling flies through three rings of cloud to the Milky Way. */
-export function CloudHero() {
+export function CloudHero({ hero = home.hero }: { hero?: HomeCopy["hero"] }) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -94,14 +94,14 @@ export function CloudHero() {
             {site.name}
           </h1>
           <Reveal as="p" className={`serif ${styles.statement}`}>
-            {home.hero.line}
+            {hero.line}
           </Reveal>
           <p className={`${styles.ctas} ${styles.intro}`}>
             <a className="btn solid" href="#work">
-              {home.hero.primary}
+              {hero.primary}
             </a>
             <a className="btn" href={`mailto:${site.email}`}>
-              {home.hero.secondary}
+              {hero.secondary}
             </a>
           </p>
         </div>
