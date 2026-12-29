@@ -2,7 +2,6 @@
 
 export const home = {
   hero: {
-    available: "Available from January 2027",
     line: "AI engineer in Richmond, BC. I build LLM tools that people use at work, including a legal AI platform with 100+ users a month.",
     primary: "See the work",
     secondary: "Email me",

@@ -55,7 +55,7 @@
   align-items: center;
   min-height: 44px;
 }
-.links a:not(.resume)::after {
+.links a::after {
   content: "";
   position: absolute;
   inset: auto 0 9px;
@@ -64,23 +64,10 @@
   transform-origin: 100% 50%;
   transition: transform 0.65s var(--ease);
 }
-.links a:not(.resume):hover::after,
+.links a:hover::after,
 .links a[aria-current]::after {
   transform: none;
   transform-origin: 0 50%;
-}
-/* the one boxed link, as the square Résumé button is in the design; rounded to sit inside the pill */
-.links .resume {
-  padding: 0 16px;
-  border: 1px solid currentColor;
-  border-radius: 22px;
-  transition:
-    background-color 0.65s var(--ease),
-    color 0.65s var(--ease);
-}
-.links .resume:hover {
-  background: var(--bg);
-  color: var(--fg);
 }
 /* five links and the name do not fit a phone on one line: they wrap, and the pill grows to hold them */
 @media (max-width: 650px) {
@@ -100,6 +87,12 @@
   font: 300 25px / 1 var(--serif);
   letter-spacing: -0.03em;
   font-variation-settings: "opsz" 144;
+}
+/* four links fill a phone's width */
+@media (max-width: 480px) {
+  .full .name {
+    display: none;
+  }
 }
 .now {
   display: inline-flex;

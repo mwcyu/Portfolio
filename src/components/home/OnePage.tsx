@@ -91,6 +91,8 @@ export function OnePage() {
     show(id);
   };
   const onClose = () => {
+    // the close event arrives late: Back then a quick Forward has the dialog open again by now
+    if (dialog.current?.open) return;
     setOpenId(null);
     if (inHash()) {
       if (pushed.current) window.history.back();

@@ -332,6 +332,11 @@
   .small.alt .figure {
     grid-column: 1 / -1;
     grid-row: auto;
+    aspect-ratio: 4 / 3; /* the upright shape would fill most of a phone screen */
+  }
+  /* small enough to keep most labels on one line */
+  .row .fact {
+    font-size: 13px;
   }
   .copy,
   .alt .copy {

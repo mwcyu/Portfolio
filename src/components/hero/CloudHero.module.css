@@ -31,7 +31,7 @@
   mask-image: linear-gradient(transparent, #000);
   transition: background-color 0.8s var(--ease);
 }
-/* the availability chip, the name, one line and two buttons, centred on the stage */
+/* the name, one line and two buttons, centred on the stage */
 .copy {
   position: absolute;
   inset: 0;
@@ -60,22 +60,6 @@
 .copy > * {
   margin: 0;
 }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  background: rgba(10, 18, 48, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 13px;
-}
-.chip span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
-}
 .copy h1 {
   font-size: clamp(76px, 12vw, 176px);
   line-height: 0.88;
@@ -98,7 +82,7 @@
 .ctas a:not(:global(.solid)):not(:hover) {
   background: rgba(10, 18, 48, 0.4);
 }
-/* the chip, the name and the buttons rise in one after another; the line between them uses Reveal */
+/* the name and the buttons rise in one after another; the line between them uses Reveal */
 .intro {
   animation: up 1s var(--ease-next) both;
 }
@@ -107,9 +91,6 @@ h1.intro {
 }
 .ctas.intro {
   animation-delay: 0.7s;
-}
-.chip.intro {
-  animation-delay: 0.9s;
 }
 @keyframes up {
   from {
@@ -129,15 +110,6 @@ h1.intro {
       rgba(5, 9, 28, 0.45) 60%,
       transparent 100%
     );
-  }
-  .chip {
-    gap: 8px;
-    padding: 7px 12px;
-    font-size: 11px;
-  }
-  .chip span {
-    width: 7px;
-    height: 7px;
   }
   .copy h1 {
     font-size: min(80px, 23.5vw);

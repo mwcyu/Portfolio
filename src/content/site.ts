@@ -59,25 +59,45 @@ const homeSections: Section[] = [
     type: "list",
     title: "How I work",
     items: [
-      { term: "Find it in the data", detail: "I build weekly Power BI dashboards from our service desk tickets. A request that keeps coming back shows up there, with what it costs, before I propose automating it." },
-      { term: "Prototype", detail: "A first version in the quickest tool that fits. The mailbox tool began as a Power Automate flow." },
-      { term: "Harden", detail: "Least-privilege access, checks before anything is changed or deleted, and a person in the loop where the call needs judgement." },
-      { term: "Measure", detail: "Minutes per task before and after, times how often the task comes up. That is where the 500 hours comes from." },
-      { term: "Hand over", detail: "I trained the three other help desk technicians on every tool I built, and wrote the user and troubleshooting guides in Confluence." },
+      {
+        term: "Find it in the data",
+        detail:
+          "I build weekly Power BI dashboards from our service desk tickets. A request that keeps coming back shows up there, with what it costs, before I propose automating it.",
+      },
+      {
+        term: "Prototype",
+        detail:
+          "A first version in the quickest tool that fits. The mailbox tool began as a Power Automate flow.",
+      },
+      {
+        term: "Harden",
+        detail:
+          "Least-privilege access, checks before anything is changed or deleted, and a person in the loop where the call needs judgement.",
+      },
+      {
+        term: "Measure",
+        detail:
+          "Minutes per task before and after, times how often the task comes up. That is where the 500 hours comes from.",
+      },
+      {
+        term: "Hand over",
+        detail:
+          "I trained the three other help desk technicians on every tool I built, and wrote the user and troubleshooting guides in Confluence.",
+      },
     ],
   },
 ];
 
 export const site = {
   name: "Marco Yu",
-  role: "AI automation developer",
+  role: "AI engineer",
   email: "mwc.yu@outlook.com",
   github: "https://github.com/mwcyu",
   linkedin: "https://linkedin.com/in/mwcyu",
-  // shortcut: no résumé link is shown while this is empty; set it to "/resume.pdf" once the PDF is in public/.
-  resume: "",
+  // the file is src/content/resume.pdf; leave this empty to hide the résumé links
+  resume: "/resume.pdf",
   description:
-    "Marco Yu, AI automation developer in Richmond, BC. AI tools and automations for a 280-person law firm in Vancouver.",
+    "Marco Yu, AI engineer in Richmond, BC. One of two engineers on a legal AI platform used by 100+ people a month.",
   // one line under the role on the share image (opengraph-image.tsx)
   shareLine: "AI tools and automations for a 280-person law firm.",
   // the year is the build year: the site is static
