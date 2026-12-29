@@ -103,6 +103,11 @@ export function CloudHero() {
             <a className="ul" href="#contact">
               Contact me
             </a>
+            {site.resume && (
+              <a className="ul" href={site.resume}>
+                Résumé
+              </a>
+            )}
           </p>
         </div>
       </div>

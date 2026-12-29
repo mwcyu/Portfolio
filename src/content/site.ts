@@ -74,8 +74,8 @@ export const site = {
   email: "mwc.yu@outlook.com",
   github: "https://github.com/mwcyu",
   linkedin: "https://linkedin.com/in/mwcyu",
-  // shortcut: no résumé link is shown while this is empty; set it to "/resume.pdf" once the PDF is in public/.
-  resume: "",
+  // the file is src/content/resume.pdf; leave this empty to hide the résumé links
+  resume: "/resume.pdf",
   description:
     "Marco Yu, AI engineer in Richmond, BC. One of two engineers on a legal AI platform used by 100+ people a month.",
   // one line under the role on the share image (opengraph-image.tsx)

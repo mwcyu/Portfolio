@@ -115,3 +115,11 @@ test("has one main, a primary nav and a footer", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(1);
   await expect(page.getByRole("contentinfo")).toHaveCount(1);
 });
+
+test("the hero and contact section link to the résumé PDF", async ({ page, request }) => {
+  const links = page.getByRole("link", { name: /^Résumé/ });
+  await expect(links).toHaveCount(2);
+  const response = await request.get((await links.first().getAttribute("href"))!);
+  expect(response.headers()["content-type"]).toBe("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+});
