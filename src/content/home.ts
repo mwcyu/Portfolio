@@ -119,7 +119,7 @@ export const home = {
     ],
   },
   contact: {
-    label: "Looking for AI engineer roles from January 2027",
+    label: "Looking for AI engineer roles",
     title: "Get in touch",
     resume: "Download résumé",
     place: "Richmond, BC",
