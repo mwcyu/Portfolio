@@ -110,7 +110,7 @@ for (const [name, id] of [
 ]) {
   test(`${name} in the island goes to its section`, async ({ page, isMobile }) => {
     const nav = page.getByRole("navigation", { name: "Primary" });
-    if (isMobile) await nav.getByRole("button", { name: "Menu, open navigation" }).tap();
+    if (isMobile) await nav.getByRole("button", { name: "Marco Yu, open navigation" }).tap();
     await nav.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/#${id}$`));
     await expect(page.locator(`#${id}`)).toBeInViewport();
@@ -127,7 +127,7 @@ test("the island shrinks to the current section, opens again and gives focus bac
   const home = nav.getByRole("link", { name: "Marco Yu, home" });
   // phones start with the small pill, as a menu button
   if (isMobile)
-    await expect(nav.getByRole("button", { name: "Menu, open navigation" })).toBeVisible();
+    await expect(nav.getByRole("button", { name: "Marco Yu, open navigation" })).toBeVisible();
   else await expect(nav.getByRole("link", { name: "Work", exact: true })).toBeVisible();
   await expect(home).toHaveCount(0); // the hero is showing the name
 
@@ -182,7 +182,7 @@ test("the header and contact section link to the résumé PDF", async ({
   isMobile,
 }) => {
   const nav = page.getByRole("navigation", { name: "Primary" });
-  if (isMobile) await nav.getByRole("button", { name: "Menu, open navigation" }).tap();
+  if (isMobile) await nav.getByRole("button", { name: "Marco Yu, open navigation" }).tap();
   const links = page.getByRole("link", { name: /résumé$/i });
   await expect(links).toHaveCount(2);
   const response = await request.get((await links.first().getAttribute("href"))!);

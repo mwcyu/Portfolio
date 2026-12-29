@@ -108,8 +108,7 @@ export function Island() {
     return () => observer.disconnect();
   }, [small]);
 
-  // while the hero shows the name, the small pill does not repeat it
-  const label = here ?? (heroName ? "Menu" : site.name);
+  const label = here ?? site.name;
 
   return (
     <header>
