@@ -33,7 +33,7 @@ export const projects: Project[] = [
     result: "100+ people use it each month",
     row: {
       title: ["Legal AI", "Platform"],
-      body: "Lawyers and staff use it to research with cited sources, analyze documents and draft their work. I built its voice dictation, its web search with citations, and the search across all the documents in a matter.",
+      body: "Lawyers and staff use it to research, analyze documents and draft. It runs Claude and OpenAI models through one tool schema. I built the real-time voice dictation, the web search with citations, and the matter search, which combines pgvector with PostgreSQL full-text search and cites the page for every passage.",
     },
     role: "One of 2 engineers",
     when: "May 2026 to present",
@@ -75,7 +75,7 @@ export const projects: Project[] = [
     result: "About 50 reported emails a week",
     row: {
       title: ["Phishing", "Email Triage"],
-      body: "Does the first-pass review of reported emails. It checks DKIM, links and attachments against VirusTotal, and returns a risk assessment for a person to decide.",
+      body: "A LangGraph workflow that does the first review of about 50 reported emails a week. It checks DKIM, links and attachments against VirusTotal and returns a risk assessment. A person makes the decision. It saves about 5 minutes on each email.",
     },
     role: "Built it",
     when: "2026",
@@ -97,7 +97,7 @@ export const projects: Project[] = [
     result: "About 100 sessions a month",
     row: {
       title: ["Clinical", "Feedback Helper"],
-      body: "Helps nursing preceptors write structured feedback, built for BCIT's School of Health Sciences. It asks a follow-up only when feedback lacks a concrete example, and the preceptor reviews every summary.",
+      body: "An AI agent that helps nursing preceptors at BCIT write structured feedback. I led the team of 8 and built the agent and its retrieval pipeline. Names are stripped before anything is stored, and we tested it on 120 scenarios, each run 3 times.",
     },
     role: "Team and Technical Lead of 8",
     when: "Sept to Dec 2025",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     tracks: [AI, DATA],
     status: "Competition",
     art: "waves",
-    result: "1st place, Vancouver",
+    result: "1st place, Vancouver. 5-model ensemble that also flags unknown signals",
     role: "Built the ML pipeline, in a team of 5",
     when: "Mar to Nov 2026",
     summary:

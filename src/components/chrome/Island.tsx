@@ -7,9 +7,11 @@ import { flushSync } from "react-dom";
 import { site } from "@/content/site";
 import styles from "./Island.module.css";
 
+// in page order: the last one scrolled past is the current section
 const LINKS = [
-  { id: "work", title: "Work" },
   { id: "about", title: "About" },
+  { id: "work", title: "Work" },
+  { id: "experience", title: "Experience" },
   { id: "contact", title: "Contact" },
 ];
 
@@ -102,7 +104,9 @@ export function Island() {
           onClick={(e) => {
             flushSync(() => setHeld(true));
             // detail is 0 for a key press; after a tap, focus would keep the pill open while scrolling
-            if (e.detail === 0) full.current!.querySelector("a")!.focus();
+            if (e.detail !== 0) return;
+            const links = [...full.current!.querySelectorAll("a")];
+            links.find((a) => a.offsetWidth > 0)!.focus(); // phones hide the name
           }}
         >
           <svg viewBox="0 0 20 20" aria-hidden="true">

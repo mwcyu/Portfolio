@@ -10,6 +10,7 @@ import { FactsRow } from "@/components/sections/FactsRow";
 import { ListBlock } from "@/components/sections/ListBlock";
 import { Row } from "@/components/sections/Row";
 import { projects, SELECTED, TRACKS, type Project } from "@/content/projects";
+import { site } from "@/content/site";
 import { ScrollTrigger } from "@/motion/gsap";
 import { Parallax } from "@/motion/Parallax";
 import { Reveal } from "@/motion/Reveal";
@@ -35,8 +36,8 @@ const steps = [
     "The file share migration tool was written mostly with Claude Code and Cursor under my direction.",
   ],
   [
-    "Verify before trusting it",
-    "An AI that works once has not been proven, because its answers vary from run to run.",
+    "Evaluate before trusting it",
+    "Model answers vary from run to run, so one good answer proves nothing. I run the same scenarios several times.",
     "clinical",
     "The feedback assistant was tested on 120 scenarios, each run 3 times, and with 25+ people.",
   ],
@@ -91,6 +92,8 @@ export function OnePage() {
     show(id);
   };
   const onClose = () => {
+    // the event arrives late: a quick Back then Forward has already opened the dialog again
+    if (dialog.current?.open) return;
     setOpenId(null);
     if (inHash()) {
       if (pushed.current) window.history.back();
@@ -126,19 +129,38 @@ export function OnePage() {
   return (
     <>
       <CloudHero />
-      <section className={s.intro} data-theme="night">
-        <p>
-          In my first year as an IT Support Technician at Harper Grey LLP, a 280-person law firm in
-          Vancouver, I shipped 9 internal tools. The main one is a legal AI platform I co-built with
-          one other engineer.
-        </p>
+      <section id="about" className={`grid ${s.about}`} data-theme="night">
+        <Reveal as="h2" className="serif">
+          About
+        </Reveal>
+        <div className={s.aboutText}>
+          <p>
+            I&apos;m one of two engineers building the Legal AI Platform at Harper Grey LLP, a
+            280-person law firm in Vancouver. I built its voice dictation, its web search with
+            citations, and its search across all the documents in a matter. My job title is IT
+            Support Technician.
+          </p>
+          <p className="muted">
+            I also support the people who use it, so I hear first when something doesn&apos;t work.
+            That is how voice dictation and dark mode got built: lawyers asked for them.
+          </p>
+          <p>I&apos;m looking for AI engineer roles from January 2027.</p>
+          <p className={s.aboutLinks}>
+            <a className="ul" href={`mailto:${site.email}`}>
+              Email me
+            </a>
+            <a className="ul" href="#experience">
+              Experience and education
+            </a>
+          </p>
+        </div>
       </section>
       <FactsRow
         theme="night"
         items={[
-          { value: "9", label: "internal tools shipped in my first year" },
           { value: "100+", label: "people use the Legal AI Platform each month" },
-          { value: "~390", label: "hours saved by one migration tool" },
+          { value: "120", label: "test scenarios, each run 3 times, for the clinical assistant" },
+          { value: "~100%", label: "test coverage on the platform's model provider layer" },
           { value: "1st", label: "Red Team DefTech Hackathon, Vancouver" },
         ]}
       />
@@ -251,88 +273,85 @@ export function OnePage() {
         </ol>
       </section>
 
-      <section id="about" className={s.about} data-theme="night-deep">
-        <div>
-          <div className="hairline" />
-          <Reveal as="h2" className="serif">
-            About
-          </Reveal>
-          <p>
-            I started at Harper Grey LLP in January 2026 as an IT Support Technician, and began work
-            on its Legal AI Platform that May. Working closely with staff and lawyers taught me what
-            people need and will use, so I design and build AI automation by talking with them and
-            listening to their pain points.
-          </p>
-        </div>
-      </section>
-      <ListBlock
-        theme="night-deep"
-        title="Experience"
-        items={[
-          {
-            term: "Harper Grey LLP, IT Support Technician",
-            detail:
-              "Jan 2026 to present. 20+ tickets a day for a 280-person firm, 60+ laptops imaged and deployed, and the tools on this page.",
-          },
-          {
-            term: "BCIT Learning Commons, Peer Tutor",
-            detail:
-              "Sept 2025 to present. About 30 students in Linux, networking, Git and programming.",
-          },
-          {
-            term: "Private Python Tutor",
-            detail: "Jan to May 2025. Students' grades rose by up to 30%.",
-          },
-        ]}
-      />
-      <ListBlock
-        theme="night-deep"
-        title="Education and awards"
-        items={[
-          {
-            term: "Education",
-            detail:
-              "BCIT, Computer Information Technology diploma, December 2026. GPA 95%. Microsoft Certified: Azure Fundamentals, June 2025.",
-          },
-          {
-            term: "Awards",
-            detail:
-              "1st place, Red Team DefTech Hackathon, Vancouver, and national Grand Finalist, 2026. 3rd of 12, BCIT ISSP Project Expo, 2025.",
-          },
-          {
-            term: "Languages",
-            detail:
-              "English and Cantonese (fluent), Mandarin (conversational), Chinese (read and write).",
-          },
-        ]}
-      />
-      <ListBlock
-        theme="night-deep"
-        title="Skills"
-        items={[
-          {
-            term: "AI and LLM",
-            detail: "Claude API, OpenAI API, MCP, RAG (pgvector), LangGraph, n8n, Claude Code",
-          },
-          {
-            term: "Machine learning and data",
-            detail: "scikit-learn, PyTorch, pandas, NumPy, Tableau, Power BI, SQL",
-          },
-          {
-            term: "Software",
-            detail: "Python, TypeScript, Node.js, Next.js, React, Flask, PostgreSQL",
-          },
-          {
-            term: "Automation and IT",
-            detail:
-              "PowerShell, Microsoft Graph API, Azure Automation, Logic Apps, Power Apps, Freshservice, PDQ Deploy",
-          },
-          {
-            term: "Infrastructure and DevOps",
-            detail: "Linux, Docker, Proxmox VE, NGINX, Jenkins, GitHub Actions",
-          },
-        ]}
-      />
+      <div id="experience" className={s.background}>
+        <ListBlock
+          theme="night-deep"
+          heading="h2"
+          title="Experience"
+          items={[
+            {
+              term: "Harper Grey LLP, IT Support Technician",
+              detail:
+                "Jan 2026 to present. One of two engineers on the Legal AI Platform since May 2026. Shipped 9 internal tools in the first year, while resolving 20+ support tickets a day for a 280-person firm.",
+            },
+            {
+              term: "BCIT School of Health Sciences, Team and Technical Lead",
+              detail:
+                "Sept to Dec 2025, student project for a client. Led a team of 8 to build the Clinical Feedback Helper, an AI assistant for nursing preceptors that runs about 100 sessions a month.",
+            },
+            {
+              term: "BCIT Learning Commons, Peer Tutor",
+              detail:
+                "Sept 2025 to present. About 30 students in Linux, networking, Git and programming.",
+            },
+            {
+              term: "Private Python Tutor",
+              detail: "Jan to May 2025. Students' grades rose by up to 30%.",
+            },
+          ]}
+        />
+        <ListBlock
+          theme="night-deep"
+          heading="h2"
+          title="Education and awards"
+          items={[
+            {
+              term: "Education",
+              detail:
+                "BCIT, Computer Information Technology diploma, December 2026. GPA 95%. Microsoft Certified: Azure Fundamentals, June 2025.",
+            },
+            {
+              term: "Awards",
+              detail:
+                "1st place, Red Team DefTech Hackathon, Vancouver, and national Grand Finalist, 2026. 3rd of 12, BCIT ISSP Project Expo, 2025.",
+            },
+            {
+              term: "Languages",
+              detail:
+                "English and Cantonese (fluent), Mandarin (conversational), Chinese (read and write).",
+            },
+          ]}
+        />
+        <ListBlock
+          theme="night-deep"
+          heading="h2"
+          title="Skills"
+          items={[
+            {
+              term: "AI and LLM",
+              detail:
+                "Claude API, OpenAI Responses API, tool calling, MCP, RAG, pgvector, Pinecone, LangGraph, n8n, prompt caching, scenario testing, Claude Code",
+            },
+            {
+              term: "Machine learning and data",
+              detail: "scikit-learn, PyTorch, pandas, NumPy, Tableau, Power BI, SQL",
+            },
+            {
+              term: "Software",
+              detail: "Python, TypeScript, Node.js, Next.js, React, Flask, PostgreSQL",
+            },
+            {
+              term: "Automation and IT",
+              detail:
+                "PowerShell, Microsoft Graph API, Azure Automation, Logic Apps, Power Apps, Freshservice, PDQ Deploy",
+            },
+            {
+              term: "Infrastructure and DevOps",
+              detail: "Linux, Docker, Proxmox VE, NGINX, Jenkins, GitHub Actions",
+            },
+          ]}
+        />
+      </div>
 
       {/* native modal dialog: traps focus, Esc closes, page behind goes inert; data-lenis-prevent lets it scroll */}
       <dialog

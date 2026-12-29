@@ -48,6 +48,20 @@ test("Back closes a project and Forward opens it again", async ({ page }) => {
   await expect(dialog.getByRole("heading", { level: 2 })).toHaveText("RF Signal Classification");
 });
 
+test("a quick Back then Forward leaves the project open", async ({ page }) => {
+  await page.locator("#work li button").first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  // both steps land before the dialog's late close event
+  await page.evaluate(() => {
+    window.addEventListener("popstate", () => history.forward(), { once: true });
+    history.back();
+  });
+  await page.waitForTimeout(500);
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/#rf$/);
+});
+
 test("a shared project link opens that project", async ({ page }) => {
   await page.goto("about:blank");
   await page.goto("/#mailbox");
@@ -60,6 +74,7 @@ test("a shared project link opens that project", async ({ page }) => {
 
 for (const [name, id] of [
   ["Work", "work"],
+  ["Experience", "experience"],
   ["About", "about"],
   ["Contact", "contact"],
 ]) {
@@ -84,8 +99,9 @@ test("the island shrinks to the current section, opens again and gives focus bac
 
   await button.focus();
   await page.keyboard.press("Enter");
-  await expect(home).toBeFocused();
-  await expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "location");
+  const about = nav.getByRole("link", { name: "About" });
+  await expect(isMobile ? about : home).toBeFocused(); // phones have no room for the name
+  await expect(about).toHaveAttribute("aria-current", "location");
   await page.keyboard.press("Escape");
   await expect(button).toBeFocused();
 
@@ -98,4 +114,12 @@ test("has one main, a primary nav and a footer", async ({ page }) => {
   await expect(page.getByRole("main")).toHaveCount(1);
   await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(1);
   await expect(page.getByRole("contentinfo")).toHaveCount(1);
+});
+
+test("the hero and contact section link to the résumé PDF", async ({ page, request }) => {
+  const links = page.getByRole("link", { name: /^Résumé/ });
+  await expect(links).toHaveCount(2);
+  const response = await request.get((await links.first().getAttribute("href"))!);
+  expect(response.headers()["content-type"]).toBe("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });

@@ -20,6 +20,8 @@ All copy lives in `src/content/`, except the home page's own sections (`src/comp
 
 The previous version is at `/legacy`, with its chapter pages. It is not linked from the home page and is hidden from search engines. Each chapter is one file with a list of typed sections; the page renders them in order. Add a section by adding an object to `sections`. TypeScript tells you which fields each section type needs.
 
+The résumé at `/resume.pdf` is `src/content/resume.pdf`. Replace that file to update it.
+
 ## Where things are
 
 - `src/motion/` holds all animation (GSAP via `useGSAP`, Lenis smooth scroll, theme switching). It is the only place with scroll or animation logic.

@@ -16,7 +16,7 @@
   --h3: calc(3.646vw * var(--s));
   --h5: max(18px, calc(1.736vw * var(--s)));
   --text: max(15px, calc(1.2vw * var(--s)));
-  --small: max(13px, calc(0.9vw * var(--s)));
+  --small: max(14px, calc(1vw * var(--s)));
   --hero-sq: calc(20vw * var(--s));
 
   --sans: var(--font-sans), system-ui, sans-serif;

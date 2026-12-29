@@ -41,10 +41,11 @@ test("the open island fits a narrow phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Primary" });
-  // down past the hero and back up a little, so the island is open with the name in it
+  // down past the hero and back up a little, so the island is open
   await page.evaluate(() => window.scrollTo(0, 3000));
   await expect(nav.getByRole("button")).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 2900));
+  await expect(nav.getByRole("link")).toHaveCount(4);
   for (const link of await nav.getByRole("link").all()) {
     await expect.poll(async () => (await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     const box = (await link.boundingBox())!;
