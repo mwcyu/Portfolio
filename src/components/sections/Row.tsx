@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Art } from "@/components/art/Art";
 import type { ArtKind, ThemeKey } from "@/content/types";
+import { LivingArt } from "@/motion/LivingArt";
 import { Parallax } from "@/motion/Parallax";
 import { Reveal } from "@/motion/Reveal";
 import styles from "./sections.module.css";
@@ -16,19 +17,23 @@ type Props = {
   link?: { href: string; label: string };
   alt?: boolean;
   small?: boolean;
+  /** the artwork draws itself and moves */
+  live?: boolean;
   theme: ThemeKey;
 };
 
-export function Row({ id, art, title, body, made, fact, whose, link, alt, small, theme }: Props) {
+export function Row({ id, art, title, body, made, fact, whose, link, alt, small, live, theme }: Props) {
   const className = ["grid", styles.row, alt ? styles.alt : "", small ? styles.small : ""]
     .filter(Boolean)
     .join(" ");
+
+  const Picture = live ? LivingArt : Art;
 
   return (
     <section className={className} id={id} data-theme={theme}>
       <figure className={styles.figure}>
         <Parallax variant="row" className={styles.media}>
-          <Art kind={art} className={styles.fill} />
+          <Picture kind={art} className={styles.fill} />
         </Parallax>
       </figure>
       <div className={styles.copy}>

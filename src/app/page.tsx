@@ -28,7 +28,7 @@ export default function Home() {
         <PageTheme theme="night" />
         <OnePage />
       </Main>
-      <SiteFooter title="Get in touch" id="contact" theme="night-deep" />
+      <SiteFooter title="Get in touch" id="contact" theme="sky-dawn" />
     </>
   );
 }

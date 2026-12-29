@@ -3,6 +3,12 @@ export type ChapterSlug = "harper-grey" | "competitions" | "side-projects" | "ab
 export type ThemeKey =
   | "night"
   | "night-deep"
+  | "sky-pages"
+  | "sky-hook"
+  | "sky-bubble"
+  | "sky-violet"
+  | "sky-plum"
+  | "sky-dawn"
   | "home-dark"
   | "home-light"
   | "hg-dark"
