@@ -88,14 +88,11 @@
 }
 .portrait {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
-  display: grid;
-  place-items: center;
+  object-fit: cover;
   background: #141d42;
   border: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
 }
 .caption {
   font-size: 14px;
@@ -712,7 +709,6 @@
   }
   .portrait {
     order: 3;
-    font-size: 12px;
   }
   .aboutBody p {
     order: 4;

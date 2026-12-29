@@ -1,6 +1,7 @@
 "use client";
 
 // The home page: all work on one page, every project opens in a dialog with its own address (/#legal-ai).
+import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { CloudHero } from "@/components/hero/CloudHero";
@@ -20,6 +21,7 @@ import { ICONS } from "./icons";
 import { hasMock, LegalDiagram, Mock } from "./Mocks";
 import s from "./OnePage.module.css";
 import stars from "./stars.webp";
+import portrait from "./portrait.webp";
 
 /** A dot and the status: green while the project is running in production. */
 function Status({ p }: { p: Project }) {
@@ -160,10 +162,13 @@ export function OnePage() {
 
         <section id="about" className={`${s.wrap} ${s.about}`} data-theme="night" data-island="About">
           <div className={s.aboutSide}>
-            {/* placeholder: there is no portrait photo in the project yet */}
-            <div className={s.portrait} data-placeholder="portrait">
-              {about.portrait}
-            </div>
+            <Image
+              src={portrait}
+              alt={about.portrait}
+              className={s.portrait}
+              sizes="(max-width: 650px) 112px, 380px"
+              placeholder="blur"
+            />
             <p className={`muted ${s.caption}`}>{about.caption}</p>
           </div>
           <div className={s.aboutMain}>
