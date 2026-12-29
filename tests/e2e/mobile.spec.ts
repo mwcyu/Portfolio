@@ -37,14 +37,13 @@ test("the menu fits on screen", async ({ page }) => {
   expect(box!.x + box!.width).toBeLessThanOrEqual(width);
 });
 
-test("the open island fits a narrow phone", async ({ page }) => {
+test("the island menu fits a narrow phone and closes on a tap outside", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Primary" });
-  // down past the hero and back up a little, so the island is open
+  // past the hero, the small pill names the section
   await page.evaluate(() => window.scrollTo(0, 3000));
-  await expect(nav.getByRole("button")).toBeVisible();
-  await page.evaluate(() => window.scrollTo(0, 2900));
+  await nav.getByRole("button").click();
   await expect(nav.getByRole("link")).toHaveCount(5);
   for (const link of await nav.getByRole("link").all()) {
     await expect.poll(async () => (await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -52,6 +51,9 @@ test("the open island fits a narrow phone", async ({ page }) => {
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(320);
   }
+  await page.locator("main").click({ position: { x: 10, y: 500 } });
+  await expect(nav.getByRole("link")).toHaveCount(0);
+  await expect(nav.getByRole("button")).toBeVisible();
 });
 
 test("body text is at least 15px", async ({ page }) => {

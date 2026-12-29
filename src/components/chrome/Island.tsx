@@ -14,10 +14,15 @@ const LINKS = [
   { id: "experience", title: "Experience" },
   { id: "contact", title: "Contact" },
 ];
+// phones always show the small pill, and it opens into a list of the links; matches Island.module.css
+const PHONE = "(max-width: 650px)";
 // until there is a file to download, the link goes to the contact block, where the résumé button will be
 const RESUME = site.resume || "/#contact";
 
-/** The home page's header: a pill of links that shrinks to the current section while scrolling down. */
+/**
+ * The home page's header: a pill of links that shrinks to the current section while scrolling down.
+ * Phones have no room for the row of links, so there the pill stays small and opens as a menu.
+ */
 export function Island() {
   const pathname = usePathname();
   const nav = useRef<HTMLElement>(null);
@@ -29,7 +34,8 @@ export function Island() {
   const [current, setCurrent] = useState<string>();
   const [here, setHere] = useState<string>(); // what the small pill says: the section on screen
   const [heroName, setHeroName] = useState(pathname === "/"); // the hero is showing the name already
-  const small = down && !held;
+  const [phone, setPhone] = useState(false);
+  const small = (down || phone) && !held;
 
   // touch screens keep :hover on the last thing tapped, so only trust it where there is a real pointer
   const hovered = () =>
@@ -71,12 +77,30 @@ export function Island() {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    const query = window.matchMedia(PHONE);
+    const update = () => setPhone(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  // the open menu closes on a tap anywhere else
+  useEffect(() => {
+    if (!phone || !held) return;
+    function close(e: PointerEvent) {
+      if (!nav.current!.contains(e.target as Node)) setHeld(false);
+    }
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [phone, held]);
+
   // CSS cannot animate to an automatic width, so give the pill the width of whichever side is showing
   useEffect(() => {
     const observer = new ResizeObserver(() => {
       const side = small ? now.current! : full.current!;
       nav.current!.style.setProperty("--w", `${side.offsetWidth}px`);
-      // on a phone the links wrap onto two rows, so the open pill is taller
+      // the open menu on a phone is a column of links, so it is taller
       nav.current!.style.setProperty("--h", `${small ? 46 : Math.max(56, side.offsetHeight)}px`);
     });
     observer.observe(full.current!);
@@ -84,7 +108,8 @@ export function Island() {
     return () => observer.disconnect();
   }, [small]);
 
-  const label = here ?? site.name;
+  // while the hero shows the name, the small pill does not repeat it
+  const label = here ?? (heroName ? "Menu" : site.name);
 
   return (
     <header>
@@ -100,7 +125,7 @@ export function Island() {
           if (!hovered()) setHeld(false);
         }}
         onKeyDown={(e) => {
-          if (e.key !== "Escape" || !down || small) return;
+          if (e.key !== "Escape" || small || !(down || phone)) return;
           flushSync(() => setHeld(false));
           now.current!.focus();
         }}
@@ -132,6 +157,7 @@ export function Island() {
             />
           </svg>
           {label}
+          <span className={styles.burger} aria-hidden="true" />
         </button>
         <div ref={full} className={styles.full}>
           {!heroName && (
@@ -139,7 +165,8 @@ export function Island() {
               {site.name}
             </Link>
           )}
-          <div className={styles.links}>
+          {/* on a phone, choosing a link closes the menu */}
+          <div className={styles.links} onClick={() => phone && setHeld(false)}>
             {LINKS.map(({ id, title }) => (
               <Link
                 key={id}
