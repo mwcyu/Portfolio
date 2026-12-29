@@ -31,10 +31,17 @@
   mask-image: linear-gradient(transparent, #000);
   transition: background-color 0.8s var(--ease);
 }
+/* the availability chip, the name, one line and two buttons, centred on the stage */
 .copy {
   position: absolute;
-  inset: 20% var(--pad) auto;
+  inset: 0;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 96px 32px;
   text-align: center;
 }
 /* a soft shadow behind the words keeps them readable over bright cloud and stars */
@@ -42,68 +49,110 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -34% 0 -34%;
+  inset: 0;
   background: radial-gradient(
-    closest-side,
+    ellipse 46% 40% at 50% 52%,
     rgba(5, 9, 28, 0.8),
-    rgba(5, 9, 28, 0.6) 58%,
-    transparent
+    rgba(5, 9, 28, 0.45) 60%,
+    transparent 100%
   );
 }
-/* the two labels a visitor should leave with, small so the name stays the only large thing */
-.labels {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  margin: 0 0 3vh;
-  color: #f0c39c;
-  text-shadow: 0 0 12px rgba(5, 9, 28, 0.9);
+.copy > * {
+  margin: 0;
 }
-.dash {
-  width: 40px;
-  height: 1px;
-  background: currentColor;
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(10, 18, 48, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 13px;
+}
+.chip span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
 }
 .copy h1 {
-  margin: 0;
-  font-size: min(20vw, calc(var(--h) * 0.34));
-  line-height: 0.82;
-  letter-spacing: -0.05em;
+  font-size: clamp(76px, 12vw, 176px);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
   white-space: nowrap;
 }
 .copy .statement {
-  max-width: 21em;
-  margin: 3.5vh auto 0;
-  font-size: var(--h3);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  max-width: 720px;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variation-settings: normal;
 }
 .ctas {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0 36px;
-  margin: 2vh 0 0;
-  font-size: var(--h5);
+  gap: 12px;
 }
-.ctas a {
-  min-height: 44px;
+.ctas a:not(:global(.solid)):not(:hover) {
+  background: rgba(10, 18, 48, 0.4);
 }
-/* the line belongs to the words, not to the taller tap area */
-.ctas a::after {
-  bottom: 5px;
+/* the chip, the name and the buttons rise in one after another; the line between them uses Reveal */
+.intro {
+  animation: up 1s var(--ease-next) both;
+}
+h1.intro {
+  animation-delay: 0.3s;
+}
+.ctas.intro {
+  animation-delay: 0.7s;
+}
+.chip.intro {
+  animation-delay: 0.9s;
+}
+@keyframes up {
+  from {
+    transform: translateY(0.6em);
+    clip-path: inset(0 0 100% 0);
+  }
 }
 @media (max-width: 650px) {
-  .labels {
-    gap: 10px;
+  .copy {
+    gap: 20px;
+    padding: 96px 24px 72px;
   }
-  .dash {
-    width: 20px;
+  .copy::before {
+    background: radial-gradient(
+      ellipse 95% 42% at 50% 52%,
+      rgba(5, 9, 28, 0.8),
+      rgba(5, 9, 28, 0.45) 60%,
+      transparent 100%
+    );
+  }
+  .chip {
+    gap: 8px;
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+  .chip span {
+    width: 7px;
+    height: 7px;
   }
   .copy h1 {
-    font-size: 23.5vw;
+    font-size: min(80px, 23.5vw);
+  }
+  .copy .statement {
+    font-size: 23px;
+    line-height: 1.18;
+  }
+  .ctas {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .ctas a {
+    flex: 1;
   }
 }
 /* nothing moves, so there is no flight to make room for */

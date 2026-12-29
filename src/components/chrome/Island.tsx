@@ -8,10 +8,13 @@ import { site } from "@/content/site";
 import styles from "./Island.module.css";
 
 const LINKS = [
-  { id: "about", title: "About" },
   { id: "work", title: "Work" },
+  { id: "how", title: "How I work" },
+  { id: "experience", title: "Experience" },
   { id: "contact", title: "Contact" },
 ];
+// until there is a file to download, the link goes to the contact block, where the résumé button will be
+const RESUME = site.resume || "/#contact";
 
 /** The home page's header: a pill of links that shrinks to the current section while scrolling down. */
 export function Island() {
@@ -45,10 +48,11 @@ export function Island() {
           return section && section.getBoundingClientRect().top <= line;
         })?.id,
       );
-      const passed = [
-        ...document.querySelectorAll<HTMLElement>("[data-island], #work, #about, #contact"),
-      ].findLast((el) => el.getBoundingClientRect().top <= line);
-      setHere(passed && (passed.dataset.island ?? LINKS.find(({ id }) => id === passed.id)?.title));
+      // every section of the home page names itself for the small pill
+      const passed = [...document.querySelectorAll<HTMLElement>("[data-island]")].findLast(
+        (el) => el.getBoundingClientRect().top <= line,
+      );
+      setHere(passed?.dataset.island);
       const name = document.getElementById("hero-name");
       setHeroName(!!name && name.getBoundingClientRect().bottom > 0);
 
@@ -71,6 +75,8 @@ export function Island() {
     const observer = new ResizeObserver(() => {
       const side = small ? now.current! : full.current!;
       nav.current!.style.setProperty("--w", `${side.offsetWidth}px`);
+      // on a phone the links wrap onto two rows, so the open pill is taller
+      nav.current!.style.setProperty("--h", `${small ? 46 : Math.max(56, side.offsetHeight)}px`);
     });
     observer.observe(full.current!);
     observer.observe(now.current!);
@@ -140,6 +146,15 @@ export function Island() {
                 {title}
               </Link>
             ))}
+            {site.resume ? (
+              <a className={styles.resume} href={RESUME}>
+                Résumé
+              </a>
+            ) : (
+              <Link className={styles.resume} href={RESUME}>
+                Résumé
+              </Link>
+            )}
           </div>
         </div>
       </nav>

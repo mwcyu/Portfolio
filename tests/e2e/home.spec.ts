@@ -6,15 +6,43 @@ test.beforeEach(async ({ page }) => {
 
 const ROW_LINK = { name: "Read how it was built" };
 
-test("starts with three rows and three tiles, and shows the rest on request", async ({ page }) => {
+test("starts with four rows and six tiles, and shows the rest on request", async ({ page }) => {
   const rows = page.locator("#work").getByRole("link", ROW_LINK);
   const tiles = page.locator("#work li");
-  await expect(rows).toHaveCount(3);
-  await expect(tiles).toHaveCount(4); // three tiles and the button
+  await expect(rows).toHaveCount(4);
+  await expect(tiles).toHaveCount(6);
   await page.getByRole("button", { name: "Show all 19 projects" }).click();
-  await expect(rows).toHaveCount(3);
-  await expect(tiles).toHaveCount(16);
-  await expect(tiles.nth(3).getByRole("button")).toBeFocused();
+  await expect(rows).toHaveCount(4);
+  await expect(tiles).toHaveCount(15);
+  await expect(tiles.nth(6).getByRole("button")).toBeFocused();
+});
+
+test("the filters count their projects, except Selected", async ({ page }) => {
+  const filters = page.getByRole("group", { name: "Filter projects" }).getByRole("button");
+  await expect(filters).toHaveText([
+    "Selected",
+    "AI / software (8)",
+    "IT & automation (13)",
+    "Data (5)",
+    "All (19)",
+  ]);
+});
+
+test("an example under How I work opens its project", async ({ page }) => {
+  const link = page.locator("#how").getByRole("link", { name: /mailbox tool has no AI/ });
+  await link.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { level: 2 })).toHaveText(
+    "Mailbox Coverage Request Tool",
+  );
+  await page.keyboard.press("Escape");
+  await expect(link).toBeFocused();
+});
+
+test("a link to a section of the page does not open a project", async ({ page }) => {
+  await page.locator("#about").getByRole("link", { name: "Experience and education" }).click();
+  await expect(page.locator("#experience")).toBeInViewport();
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 test("filters narrow the work wall", async ({ page }) => {
@@ -62,11 +90,16 @@ test("a shared project link opens that project", async ({ page }) => {
 
 for (const [name, id] of [
   ["Work", "work"],
-  ["About", "about"],
+  ["How I work", "how"],
+  ["Experience", "experience"],
   ["Contact", "contact"],
+  ["Résumé", "contact"], // until there is a file to download
 ]) {
   test(`${name} in the island goes to its section`, async ({ page }) => {
-    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name }).click();
+    await page
+      .getByRole("navigation", { name: "Primary" })
+      .getByRole("link", { name, exact: true })
+      .click();
     await expect(page).toHaveURL(new RegExp(`/#${id}$`));
     await expect(page.locator(`#${id}`)).toBeInViewport();
   });
@@ -78,19 +111,22 @@ test("the island shrinks to the current section, opens again and gives focus bac
 }) => {
   const nav = page.getByRole("navigation", { name: "Primary" });
   const home = nav.getByRole("link", { name: "Marco Yu, home" });
-  await expect(nav.getByRole("link", { name: "Work" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Work", exact: true })).toBeVisible();
   await expect(home).toHaveCount(0); // the hero is showing the name
 
   await page.evaluate(() => document.getElementById("work")!.scrollIntoView());
   const button = nav.getByRole("button", { name: "Work, open navigation" });
   await expect(button).toBeVisible();
-  await expect(nav.getByRole("link", { name: "About" })).toBeHidden();
+  await expect(nav.getByRole("link", { name: "Experience" })).toBeHidden();
   await expect.poll(async () => (await nav.boundingBox())!.width).toBeLessThan(150);
 
   await button.focus();
   await page.keyboard.press("Enter");
   await expect(home).toBeFocused();
-  await expect(nav.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "location");
+  await expect(nav.getByRole("link", { name: "Work", exact: true })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
   await page.keyboard.press("Escape");
   await expect(button).toBeFocused();
 
@@ -100,9 +136,9 @@ test("the island shrinks to the current section, opens again and gives focus bac
 });
 
 test("the small island names the section on screen", async ({ page }) => {
-  await page.evaluate(() => document.getElementById("skills")!.scrollIntoView());
+  await page.evaluate(() => document.getElementById("experience")!.scrollIntoView());
   const nav = page.getByRole("navigation", { name: "Primary" });
-  await expect(nav.getByRole("button", { name: "Skills, open navigation" })).toBeVisible();
+  await expect(nav.getByRole("button", { name: "Experience, open navigation" })).toBeVisible();
   await expect
     .poll(async () => (await nav.boundingBox())!.width)
     .toBeLessThan(page.viewportSize()!.width);

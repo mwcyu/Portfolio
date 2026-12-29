@@ -1,80 +1,41 @@
 "use client";
 
 // The home page: all work on one page, every project opens in a dialog with its own address (/#legal-ai).
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
-import { Art } from "@/components/art/Art";
 import { CloudHero } from "@/components/hero/CloudHero";
-import { Row } from "@/components/sections/Row";
-import { projects, SELECTED, TRACKS, type Project } from "@/content/projects";
+import { home } from "@/content/home";
+import {
+  projects,
+  SELECTED,
+  SELECTED_COUNT,
+  SHORT,
+  TRACKS,
+  type Project,
+} from "@/content/projects";
+import { site } from "@/content/site";
 import { gsap, MOTION, ScrollTrigger, useGSAP } from "@/motion/gsap";
-import { Parallax } from "@/motion/Parallax";
 import { Reveal } from "@/motion/Reveal";
+import { ICONS } from "./icons";
+import { hasMock, LegalDiagram, Mock } from "./Mocks";
 import s from "./OnePage.module.css";
 import stars from "./stars.webp";
 
-function Tag({ p }: { p: Project }) {
+/** A dot and the status: green while the project is running in production. */
+function Status({ p }: { p: Project }) {
   return (
-    <span className={s.tags}>
-      <span className={`wide ${s.status} ${p.status.startsWith("Shipped") ? s.solid : ""}`}>
-        {p.status}
-      </span>
-      <span className="muted">{p.tracks.join(", ")}</span>
+    <span className={s.status}>
+      <span className={p.status === "In production" ? s.live : undefined} aria-hidden="true" />
+      {p.status}
     </span>
   );
 }
 
-// label, main line, detail
-type Sheet = [string, [string, string, string?][]];
-const SHEETS: Sheet[] = [
-  [
-    "Experience",
-    [
-      [
-        "Jan 2026 to present",
-        "Harper Grey LLP, IT Support Technician",
-        "20+ tickets a day for a 280-person firm, 60+ laptops imaged and deployed, and the tools on this page.",
-      ],
-      [
-        "Sept 2025 to present",
-        "BCIT Learning Commons, Peer Tutor",
-        "About 30 students in Linux, networking, Git and programming.",
-      ],
-      ["Jan to May 2025", "Private Python Tutor", "Students' grades rose by up to 30%."],
-      [
-        "Education",
-        "BCIT, Computer Information Technology diploma",
-        "December 2026. GPA 95%. Microsoft Certified: Azure Fundamentals, June 2025.",
-      ],
-      [
-        "Awards",
-        "1st place, Red Team DefTech Hackathon, Vancouver",
-        "National Grand Finalist, 2026. 3rd of 12, BCIT ISSP Project Expo, 2025.",
-      ],
-      [
-        "Languages",
-        "English and Cantonese (fluent), Mandarin (conversational), Chinese (read and write).",
-      ],
-    ],
-  ],
-  [
-    "Skills",
-    [
-      ["AI and LLM", "Claude API, OpenAI API, MCP, RAG (pgvector), LangGraph, n8n, Claude Code"],
-      ["Machine learning and data", "scikit-learn, PyTorch, pandas, NumPy, Tableau, Power BI, SQL"],
-      ["Software", "Python, TypeScript, Node.js, Next.js, React, Flask, PostgreSQL"],
-      [
-        "Automation and IT",
-        "PowerShell, Microsoft Graph API, Azure Automation, Logic Apps, Power Apps, Freshservice, PDQ Deploy",
-      ],
-      ["Infrastructure and DevOps", "Linux, Docker, Proxmox VE, NGINX, Jenkins, GitHub Actions"],
-    ],
-  ],
-];
+const Arrow = () => <span aria-hidden="true">→</span>;
 
 const inTrack = (t: string) =>
   t === SELECTED
-    ? projects.slice(0, 6)
+    ? projects.slice(0, SELECTED_COUNT)
     : projects.filter((p) => t === "All" || p.tracks.includes(t));
 const inHash = () => projects.find((p) => `#${p.id}` === window.location.hash);
 
@@ -148,19 +109,33 @@ export function OnePage() {
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
+  // a link to a project works on its own; a plain click also gets the history entry that Back steps over
+  const onProjectLink = (e: MouseEvent) => {
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const id = link.hash.slice(1);
+    if (!projects.some((p) => p.id === id)) return; // a link to a section of the page
+    e.preventDefault();
+    open(id, link);
+  };
   // the button goes away once used, so move focus to the first project it revealed
   const showAll = () => {
-    const before = wall.current!.querySelectorAll("button").length - 1;
+    const before = wall.current!.querySelectorAll("button").length;
     flushSync(() => setTrack("All"));
     wall.current!.querySelectorAll("button")[before]?.focus({ preventScroll: true });
   };
   const shown = inTrack(track);
-  const rows = track === SELECTED || track === "All" ? shown.filter((p) => p.row) : [];
+  const rows = track === SELECTED || track === "All" ? shown.filter((p) => p.feature) : [];
   const tiles = shown.filter((p) => !rows.includes(p));
   const m = projects.find((p) => p.id === openId) ?? projects[0];
-  const next = shown[(shown.indexOf(m) + 1) % shown.length];
+  // Next steps through the filter's projects; with no filter picked, or for a project opened from
+  // outside the filter, it steps through all of them
+  const list = track !== SELECTED && shown.includes(m) ? shown : projects;
+  const next = list[(list.indexOf(m) + 1) % list.length];
   // filtering changes the page height, so the scroll-driven colours need new positions
   useEffect(() => ScrollTrigger.refresh(), [track]);
+
+  const { about, work, how, experience } = home;
 
   return (
     <>
@@ -169,132 +144,204 @@ export function OnePage() {
         <div style={{ backgroundImage: `url(${stars.src})` }} />
       </div>
       <CloudHero />
-      <section id="about" ref={intro} className={s.about} data-theme="night">
-        <Reveal as="h2" className="serif">
-          I design and build AI automation by talking with the people who will use it.
-        </Reveal>
-        <p>
-          I started at Harper Grey LLP in January 2026 as an IT Support Technician, and began work
-          on its Legal AI Platform that May. Working closely with staff and lawyers taught me what
-          people need and will use, so I listen to their pain points first.
-        </p>
-      </section>
-
-      <div id="work">
-        <section className={s.head} data-theme="night">
-          <Reveal as="h2" className="serif">
-            Featured work
-          </Reveal>
-          <p className="muted">Open any project to read how it was built.</p>
-        </section>
-        <section className={s.filterBar} data-theme="night">
-          <div className={s.filters} role="group" aria-label="Filter projects">
-            {TRACKS.map((t) => (
-              <button key={t} type="button" aria-pressed={t === track} onClick={() => setTrack(t)}>
-                {t} ({inTrack(t).length})
-              </button>
-            ))}
-          </div>
-          <p className="sr" aria-live="polite">
-            {shown.length} projects shown
-          </p>
-        </section>
-        {/* the links work on their own; a plain click also gets the history entry that Back steps over */}
-        <div
-          onClick={(e) => {
-            const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
-            if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
-            e.preventDefault();
-            open(link.hash.slice(1), link);
-          }}
-        >
-          {rows.map((p, i) => (
-            <Row
-              key={p.id}
-              art={p.art}
-              {...p.row!}
-              fact={p.result}
-              whose={p.role}
-              made={p.stack}
-              link={{ href: `#${p.id}`, label: "Read how it was built" }}
-              alt={i % 2 === 1}
-              theme="night"
-            />
-          ))}
-        </div>
-        <section className={s.work} data-theme="night">
-          <ul className={s.wall} ref={wall}>
-            {tiles.map((p) => (
-              <li key={p.id} className={p.id === "legal-ai" ? s.lead : undefined}>
-                <button
-                  type="button"
-                  className={s.tile}
-                  onClick={(e) => open(p.id, e.currentTarget)}
-                >
-                  {p.id === "legal-ai" ? (
-                    <span className={s.tileArt}>
-                      <Parallax variant="row" className={s.media}>
-                        <Art kind={p.art} className={s.fill} />
-                      </Parallax>
-                    </span>
-                  ) : (
-                    <Art kind={p.art} className={s.tileArt} />
-                  )}
-                  <span className={s.tileTitle}>{p.title}</span>
-                  {p.id === "legal-ai" ? (
-                    <>
-                      <span className={s.leadText}>
-                        Lawyers and staff use it to research with cited sources, analyze documents
-                        and draft their work.
-                      </span>
-                      <span className="muted">
-                        {p.role}. {p.result}.
-                      </span>
-                      <span className={s.leadLink}>
-                        <span className="ul">Read how it was built</span>
-                      </span>
-                    </>
-                  ) : (
-                    <span className="muted">{p.result}</span>
-                  )}
-                </button>
+      <div className={s.page} onClick={onProjectLink}>
+        <section ref={intro} className={`${s.wrap} ${s.proof}`} aria-label="In numbers" data-theme="night">
+          <ul>
+            {home.proof.map(([value, label]) => (
+              <li key={label}>
+                <strong>{value}</strong>
+                <span className="muted">{label}</span>
               </li>
             ))}
-            {track === SELECTED && (
-              <li className={s.more}>
-                <button type="button" onClick={showAll}>
-                  Show all {projects.length} projects
-                </button>
-              </li>
-            )}
           </ul>
         </section>
-      </div>
 
-      {SHEETS.map(([title, rows]) => (
-        <section
-          key={title}
-          id={title.toLowerCase()}
-          className={s.sheet}
-          data-theme="night-deep"
-          data-island={title}
-        >
-          <Reveal as="h2" className="serif">
-            {title}
-          </Reveal>
-          <dl>
-            {rows.map(([label, main, detail]) => (
-              <div key={label}>
-                <dt className="muted">{label}</dt>
-                <dd>
-                  <span className="serif">{main}</span>
-                  {detail && <span className="muted">{detail}</span>}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <section id="about" className={`${s.wrap} ${s.about}`} data-theme="night" data-island="About">
+          <div className={s.aboutSide}>
+            {/* placeholder: there is no portrait photo in the project yet */}
+            <div className={s.portrait} data-placeholder="portrait">
+              {about.portrait}
+            </div>
+            <p className={`muted ${s.caption}`}>{about.caption}</p>
+          </div>
+          <div className={s.aboutMain}>
+            <h2 className={`wide ${s.label}`}>About</h2>
+            <Reveal as="p" className={s.lead}>
+              {about.lead} <em>{about.leadAccent}</em>
+            </Reveal>
+            <div className={s.aboutBody}>
+              <p>{about.body[0]}</p>
+              <p className="muted">{about.body[1]}</p>
+            </div>
+            <p className={s.links}>
+              <a className="ul" href="#experience">
+                {about.link}
+              </a>
+              <a className="ul" href={site.github}>
+                GitHub
+              </a>
+              <a className="ul" href={site.linkedin}>
+                LinkedIn
+              </a>
+            </p>
+          </div>
         </section>
-      ))}
+
+        <section id="work" className={s.work} data-theme="night" data-island="Work">
+          <div className={`${s.wrap} ${s.workHead}`}>
+            <div>
+              <Reveal as="h2">{work.title}</Reveal>
+              <p className="muted">{work.text}</p>
+            </div>
+            <div className={s.filters} role="group" aria-label="Filter projects">
+              {TRACKS.map((t) => (
+                <button key={t} type="button" aria-pressed={t === track} onClick={() => setTrack(t)}>
+                  {t === SELECTED ? t : `${t} (${inTrack(t).length})`}
+                </button>
+              ))}
+            </div>
+            <p className="sr" aria-live="polite">
+              {shown.length} projects shown
+            </p>
+          </div>
+
+          {rows.map((p, i) => (
+            <article key={p.id} className={`${s.wrap} ${s.row} ${i % 2 ? s.alt : ""}`}>
+              <Mock id={p.id} className={s.rowFrame} />
+              <div className={s.rowCopy}>
+                <p className={`wide ${s.kicker}`}>
+                  {String(i + 1).padStart(2, "0")} · {p.tracks.join(", ")}
+                </p>
+                <Reveal as="h3">{p.feature!.title ?? p.title}</Reveal>
+                <p className={s.rowStatus}>
+                  <Status p={p} />
+                </p>
+                <Reveal as="p" className={s.quote}>
+                  {p.feature!.quote}
+                </Reveal>
+                <p className={s.rowBody}>{p.feature!.body}</p>
+                <dl
+                  className={s.stats}
+                  style={{ "--n": p.feature!.stats.length } as React.CSSProperties}
+                >
+                  {p.feature!.stats.map(([value, label]) => (
+                    <div key={label}>
+                      <dt>{value}</dt>
+                      <dd className="muted">{label}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className={`muted ${s.stack}`}>{p.feature!.stack}</p>
+                <a className={`ul ${s.rowLink}`} href={`#${p.id}`}>
+                  {work.link} <Arrow />
+                </a>
+              </div>
+            </article>
+          ))}
+
+          <div className={`${s.wrap} ${s.more}`}>
+            {rows.length > 0 && <h3 className={`wide ${s.label}`}>{work.more}</h3>}
+            <ul className={s.tiles} ref={wall}>
+              {tiles.map((p) => (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    className={s.tile}
+                    onClick={(e) => open(p.id, e.currentTarget)}
+                  >
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      {ICONS[p.id]}
+                    </svg>
+                    <span className={s.tileText}>
+                      <span className={`wide ${s.tileTags}`}>
+                        {p.tracks.map((t) => SHORT[t]).join(", ")}
+                      </span>
+                      <span className={s.tileTitle}>{p.title}</span>
+                      <Status p={p} />
+                      <span className={`muted ${s.tileBlurb}`}>{p.result}.</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {track === SELECTED && (
+              <button type="button" className={`btn ${s.showAll}`} onClick={showAll}>
+                Show all {projects.length} projects
+              </button>
+            )}
+          </div>
+        </section>
+
+        <section id="how" className={s.how} data-theme="night-deep" data-island="How I work">
+          <div className={s.wrap}>
+            <div className={s.howHead}>
+              <Reveal as="h2">{how.title}</Reveal>
+              <p className="muted">{how.text}</p>
+            </div>
+            <ol className={s.steps}>
+              {how.steps.map(([title, text, link, id], i) => (
+                <li key={title}>
+                  <span className={s.stepNum} aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p className="muted">{text}</p>
+                    <a className="ul" href={`#${id}`}>
+                      {link} <Arrow />
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section
+          id="experience"
+          className={s.exp}
+          data-theme="night-deep"
+          data-island="Experience"
+        >
+          <div className={s.wrap}>
+            <div className={s.jobs}>
+              <Reveal as="h2">{experience.title}</Reveal>
+              {experience.jobs.map(([when, where, role, detail]) => (
+                <div key={where} className={s.job}>
+                  <span className="muted">{when}</span>
+                  <div>
+                    <h3>{where}</h3>
+                    {role && <p className={`muted ${s.role}`}>{role}</p>}
+                    <p className={s.detail}>{detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className={s.notes}>
+              {experience.notes.map(([title, main, second]) => (
+                <div key={title}>
+                  <h2 className={`wide ${s.label}`}>{title}</h2>
+                  <p>{main}</p>
+                  <p className="muted">{second}</p>
+                </div>
+              ))}
+              <div>
+                <h2 className={`wide ${s.label}`}>{experience.skillsTitle}</h2>
+                <ul className={s.chips}>
+                  {experience.aiSkills.map((skill) => (
+                    <li key={skill} className={s.ai}>
+                      {skill}
+                    </li>
+                  ))}
+                  {experience.skills.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* native modal dialog: traps focus, Esc closes, page behind goes inert; data-lenis-prevent lets it scroll */}
       <dialog
@@ -306,10 +353,13 @@ export function OnePage() {
       >
         <div className={s.dHead}>
           <div>
-            <Tag p={m} />
-            <h2 id="pm-title" className="serif">
-              {m.title}
-            </h2>
+            <p className={`wide ${s.kicker}`}>
+              {m.tracks.join(", ")} · {list.indexOf(m) + 1} of {list.length}
+            </p>
+            <h2 id="pm-title">{m.title}</h2>
+            <p className={s.rowStatus}>
+              <Status p={m} />
+            </p>
           </div>
           <button
             type="button"
@@ -328,34 +378,96 @@ export function OnePage() {
             </svg>
           </button>
         </div>
-        <p className={s.summary}>{m.summary}</p>
-        <p className={s.meta}>
-          <span>
-            <strong>Role:</strong> {m.role}
-          </span>
-          {m.when && (
+        <div className={s.dIntro}>
+          <p className={s.summary}>{m.summary}</p>
+          <p className={s.meta}>
             <span>
-              <strong>When:</strong> {m.when}
+              <span className="muted">Role</span> {m.role}
             </span>
-          )}
-        </p>
+            {m.when && (
+              <span>
+                <span className="muted">When</span> {m.when}
+              </span>
+            )}
+            {m.where && (
+              <span>
+                <span className="muted">Where</span> {m.where}
+              </span>
+            )}
+          </p>
+        </div>
+        {hasMock(m.id) && <Mock key={m.id} id={m.id} still className={s.dMock} />}
+        {m.stats && (
+          <dl className={`${s.stats} ${s.dStats}`}>
+            {m.stats.map(([value, label]) => (
+              <div key={label}>
+                <dt>{value}</dt>
+                <dd className="muted">{label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {m.sections.map((sec) => (
-          <div key={sec.h}>
-            <h3>{sec.h}</h3>
-            <p>{sec.text}</p>
+          <div key={sec.h} className={s.block}>
+            <h3 className={`wide ${s.label}`}>{sec.h}</h3>
+            {sec.groups && (
+              <div className={s.pair}>
+                {sec.groups.map((g) => (
+                  <div key={g.title}>
+                    <p className={s.groupTitle}>{g.title}</p>
+                    <ul className={s.lines}>
+                      {g.items.map(([point, why]) => (
+                        <li key={point}>
+                          <strong>{point}</strong> <span className="muted">{why}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+            {sec.mine && (
+              <div className={s.pair}>
+                <div>
+                  <p className={s.pairTitle}>Mine</p>
+                  <ul className={`${s.lines} ${s.big}`}>
+                    {sec.mine.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="muted">
+                  <p className={s.pairTitle}>Shared, or my teammate’s</p>
+                  <ul className={`${s.lines} ${s.big}`}>
+                    {sec.shared?.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+            {m.id === "legal-ai" && sec.h === "How it works" && <LegalDiagram />}
+            {sec.text && <p>{sec.text}</p>}
           </div>
         ))}
         {m.lesson && (
           <div className={s.lesson}>
-            <h3>What went wrong, or what I&apos;d change</h3>
+            <h3 className={`wide ${s.label}`}>
+              {m.lessonTitle ?? "What went wrong, or what I’d change"}
+            </h3>
             <p>{m.lesson}</p>
           </div>
         )}
-        <p className={s.small}>
-          <strong>Stack:</strong> {m.stack}
-        </p>
+        <div className={s.block}>
+          <h3 className={`wide ${s.label}`}>Stack</h3>
+          <ul className={s.chips}>
+            {m.stack.split(", ").map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
         {m.repo && (
-          <p className={s.small}>
+          <p>
             <a className="ul" href={m.repo}>
               See the code on GitHub
             </a>
@@ -365,8 +477,11 @@ export function OnePage() {
           <button type="button" className="ul" onClick={() => dialog.current?.close()}>
             Close
           </button>
-          <button type="button" className="ul" onClick={() => open(next.id)}>
-            Next: {next.title}
+          <button type="button" className={s.next} onClick={() => open(next.id)}>
+            <span className="muted">Next project</span>
+            <span>
+              {next.title} <Arrow />
+            </span>
           </button>
         </div>
       </dialog>

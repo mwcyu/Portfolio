@@ -1,0 +1,377 @@
+/* the tinted frame around a mock window; it brightens under the pointer */
+.frame {
+  padding: 40px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--tint) 0%, #141d42 70%);
+  transition: filter 0.9s var(--ease);
+}
+.frame:hover {
+  filter: brightness(1.14) saturate(1.12);
+}
+.window {
+  background: #0d1536;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #ffffff;
+  --tone: #a9b4d6;
+}
+.window p {
+  margin: 0;
+}
+.window i {
+  display: block;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  color: var(--tone);
+}
+.bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+.bar span {
+  margin-left: 8px;
+}
+.body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.asked {
+  align-self: flex-end;
+  max-width: 80%;
+  padding: 12px 16px;
+  background: #26336f;
+}
+.answer {
+  max-width: 90%;
+  color: #dfe4f5;
+}
+.reply {
+  max-width: 88%;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #dfe4f5;
+}
+.cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -6px;
+  font-size: 13px;
+}
+.cites span,
+.standards .on {
+  padding: 5px 10px;
+  border: 1px solid rgba(244, 179, 138, 0.6);
+  color: var(--accent);
+}
+.dictate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 14px;
+}
+.mic {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.mic svg {
+  width: 16px;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+}
+.wave i {
+  width: 3px;
+  background: var(--tone);
+}
+.dim,
+.note {
+  color: var(--tone);
+}
+.note {
+  font-size: 13px;
+}
+.strong {
+  font-weight: 500;
+}
+.hot {
+  color: var(--accent);
+}
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+}
+.split:first-child {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+.split .strong {
+  margin-top: 4px;
+}
+.risk {
+  flex: none;
+  padding: 6px 10px;
+  background: var(--accent);
+  color: #0a1230;
+  font: 400 12px / 1.45 var(--wide);
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.checks {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.checks div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+}
+.actions span {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.go,
+.actions .go {
+  padding: 8px 14px;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #0a1230;
+  font-size: 14px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.fields div,
+.stackUp {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field {
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.picked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.picked span {
+  padding: 6px 10px;
+  background: #1f4a52;
+}
+.done {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.applied {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tone);
+  font-size: 14px;
+}
+.applied svg {
+  flex: none;
+  width: 16px;
+}
+.standards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+}
+.standards span {
+  padding: 4px 8px;
+  background: #3b2a4f;
+}
+.standards .on {
+  padding: 3px 8px;
+  background: none;
+}
+
+/* the dialog's diagram: two rows of boxes joined by small labels */
+.diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: #0d1536;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 15px;
+}
+.diagram > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.node {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  text-align: center;
+}
+.dashed {
+  border-style: dashed;
+}
+.store {
+  flex: 2.2;
+  border-color: rgba(244, 179, 138, 0.6);
+  color: var(--accent);
+}
+.edge {
+  flex: none;
+  width: 128px;
+  text-align: center;
+  font-size: 12px;
+  color: #b3bddb;
+}
+.models {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.models span {
+  padding: 6px;
+  background: #26336f;
+  text-align: center;
+}
+
+/* phones: a smaller window with the second-rank details left out */
+@media (max-width: 650px) {
+  .frame {
+    padding: 16px;
+  }
+  .window {
+    font-size: 13px;
+    box-shadow: none;
+  }
+  .bar,
+  .wideOnly,
+  .fields .note,
+  .stackUp .note {
+    display: none;
+  }
+  .body {
+    padding: 16px;
+    gap: 10px;
+  }
+  .asked,
+  .reply {
+    max-width: 88%;
+    padding: 9px 12px;
+  }
+  .cites {
+    gap: 6px;
+    margin-top: 0;
+    font-size: 11px;
+  }
+  .cites span {
+    padding: 4px 8px;
+  }
+  .dictate {
+    gap: 10px;
+    margin-top: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .mic {
+    width: 26px;
+    height: 26px;
+  }
+  .mic svg {
+    width: 12px;
+  }
+  .wave {
+    height: 18px;
+    transform: scaleY(0.75);
+  }
+  .risk {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+  .checks div {
+    padding: 7px 0;
+  }
+  .checks .wideOnly {
+    display: none;
+  }
+  .note,
+  .applied {
+    font-size: 12px;
+  }
+  .go,
+  .actions .go {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .fields {
+    gap: 8px;
+  }
+  .field {
+    padding: 8px 10px;
+  }
+  .picked {
+    gap: 6px;
+  }
+  .picked span {
+    padding: 4px 8px;
+  }
+  .done {
+    padding-top: 8px;
+  }
+  .applied svg {
+    width: 14px;
+  }
+  .diagram {
+    padding: 16px;
+    font-size: 14px;
+  }
+  .diagram > div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .edge {
+    width: auto;
+  }
+  .store {
+    flex: 1;
+  }
+}

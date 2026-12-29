@@ -4,6 +4,10 @@
   --muted: #aab1d0;
   --rule: rgba(255, 255, 255, 0.2);
   --grey: #e3e5eb;
+  /* the one-page home: copper for quotes and AI skills, green for "in production" */
+  --accent: #f4b38a;
+  --ok: #8fd4b8;
+  --idle: #6f7aa3;
 
   --ease: cubic-bezier(0.7, 0.6, 0, 1);
   --ease-next: cubic-bezier(0.5, 0.2, 0, 1);
@@ -21,6 +25,7 @@
 
   --sans: var(--font-sans), system-ui, sans-serif;
   --serif: var(--font-serif), Georgia, serif;
+  --serif-italic: var(--font-serif-italic), var(--font-serif), Georgia, serif;
   --wide: var(--font-wide), system-ui, sans-serif;
 }
 

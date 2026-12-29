@@ -1,6 +1,17 @@
-// Checked against the career wiki on 2026-12-25.
+// Checked against the career wiki on 2026-12-25. On 2026-12-28 the featured rows, the Legal AI Platform's
+// dialog, the order and the "In production" status took the wording of the home page design.
 import type { ArtKind } from "@/content/types";
 
+/** a number and what it counts */
+type Stat = [string, string];
+/** one headed part of a project's dialog: a paragraph, two titled lists, or a mine-and-shared split */
+type Block = {
+  h: string;
+  text?: string;
+  groups?: { title: string; items: [string, string][] }[];
+  mine?: string[];
+  shared?: string[];
+};
 export type Project = {
   id: string;
   title: string;
@@ -9,58 +20,137 @@ export type Project = {
   art: ArtKind;
   /** the one line under the title on the work wall */
   result: string;
-  /** set on the projects that get a full row above the wall: the title in two lines, and a paragraph */
-  row?: { title: [string, string]; body: string };
+  /** set on the projects that get a full row above the tiles */
+  feature?: {
+    /** a shorter title for the row, when the full one is long */
+    title?: string;
+    quote: string;
+    body: string;
+    stats: Stat[];
+    stack: string;
+  };
   role: string;
   when?: string;
+  where?: string;
   summary: string;
-  sections: { h: string; text: string }[];
+  /** the numbers under the summary in the dialog */
+  stats?: Stat[];
+  sections: Block[];
   lesson?: string;
+  /** the heading over the lesson, when it is not the usual one */
+  lessonTitle?: string;
   stack: string;
   repo?: string;
 };
 export const AI = "AI / software";
 export const IT = "IT & automation";
 export const DATA = "Data";
-const S = (h: string, text: string) => ({ h: h, text: text });
+const S = (h: string, text: string): Block => ({ h: h, text: text });
+/** short names for the small label on a tile */
+export const SHORT: Record<string, string> = { [AI]: "AI", [IT]: "IT", [DATA]: "Data" };
 export const projects: Project[] = [
   {
     id: "legal-ai",
     title: "Legal AI Platform",
     tracks: [AI],
-    status: "Shipped",
+    status: "In production",
     art: "pages",
     result: "100+ people use it each month",
-    row: {
-      title: ["Legal AI", "Platform"],
-      body: "Lawyers and staff use it to research with cited sources, analyze documents and draft their work. I built its voice dictation, its web search with citations, and the search across all the documents in a matter.",
+    feature: {
+      quote: "Lawyers wanted AI they could trust with client files, so we built our own.",
+      body: "Lawyers and staff use it to research, analyze documents and draft. I built the real-time voice dictation, the web search with citations, and the matter search, which combines pgvector with PostgreSQL full-text search and cites the page for every passage.",
+      stats: [
+        ["100+", "people a month"],
+        ["30+", "lawyers dictate"],
+        ["1 of 2", "engineers"],
+      ],
+      stack: "TypeScript, Claude and OpenAI APIs, MCP, WebSockets, pgvector, Next.js",
     },
     role: "One of 2 engineers",
     when: "May 2026 to present",
+    where: "Harper Grey LLP",
+    stats: [
+      ["100+", "people use it each month"],
+      ["280", "people have access"],
+      ["30+", "lawyers use dictation"],
+      ["~100%", "test coverage, provider layer"],
+    ],
     summary:
       "The firm's in-house AI platform for research, drafting and document analysis. It works like Harvey or Alexi and is used by 100+ people a month.",
     sections: [
       S(
         "The problem",
-        "Lawyers and staff needed an AI assistant for research, document analysis and drafting, where every answer can be checked against its source.",
+        "Lawyers wanted an AI platform for research, drafting and everyday work, where every answer can be checked against its source. We built it in house so the firm controls where its data goes.",
       ),
-      S(
-        "My part",
-        "Real-time voice dictation, conversation compaction, web search with citations, search across all the documents in a matter, the Confluence MCP server, and image paste with LLM-based OCR. The model provider layer is shared with my teammate: the Responses API migration and its tests are mine. Document generation is my teammate's.",
-      ),
+      {
+        h: "Why in house",
+        groups: [
+          {
+            title: "The data stays ours",
+            items: [
+              [
+                "Client confidentiality.",
+                "Privileged client documents stay in systems the firm runs, not in a vendor’s app.",
+              ],
+              ["Data stays in Canada.", "Hosting and storage keep the firm’s data in Canada."],
+              [
+                "No training on firm data.",
+                "The model APIs we use keep prompts and documents out of model training.",
+              ],
+              [
+                "Matter-level access.",
+                "People can only search the matters they are allowed to see.",
+              ],
+            ],
+          },
+          {
+            title: "The tool fits the firm",
+            items: [
+              [
+                "Any model.",
+                "One tool schema runs Claude and OpenAI models, so we are not locked to one provider.",
+              ],
+              [
+                "We ship what lawyers ask for.",
+                "Voice dictation and dark mode came from their requests, not a vendor’s roadmap.",
+              ],
+              [
+                "Connected to firm systems.",
+                "Matter documents and Confluence, through an MCP server, are built in.",
+              ],
+              ["Lower cost.", "Cheaper than per-seat products like Harvey across 280 people."],
+            ],
+          },
+        ],
+      },
+      {
+        h: "My part",
+        mine: [
+          "Real-time voice dictation",
+          "Web search with citations",
+          "Search across a matter’s documents",
+          "Conversation compaction",
+          "Confluence MCP server",
+          "Image paste with LLM-based OCR",
+        ],
+        shared: [
+          "Model provider layer: shared. The Responses API migration and its tests are mine.",
+          "Document generation: my teammate’s.",
+        ],
+      },
+      // the diagram for this part is drawn in Mocks.tsx
       S(
         "How it works",
-        "A Next.js front end talks to an Express API over streaming and WebSocket. One tool schema runs both Claude and OpenAI models. Matter search combines pgvector similarity search with PostgreSQL full-text search, and every chunk cites its page. Indexing runs in a separate worker, so it never slows live chat.",
+        "One tool schema runs both Claude and OpenAI models. Indexing runs in a separate worker, so it never slows live chat.",
       ),
       S(
         "Decisions",
-        "I tested RAGFlow for matter-wide search. The results were strong, but it needed too much computing power to run full time, so we built the parts we needed into the platform's own search. Lawyers were using the dictation built into Edge, and it was not accurate enough, so I built dictation into the platform on OpenAI's real-time transcription.",
-      ),
-      S(
-        "Result",
-        "100+ people use it each month and 280 have access. More than 30 lawyers use voice dictation. The provider layer has about 100% test coverage.",
+        "I tested RAGFlow for matter-wide search. The results were strong, but it needed too much computing power to run full time, so we built the parts we needed into the platform’s own search.",
       ),
     ],
+    lesson:
+      "Browser voice dictation wasn’t good enough in the pilot, so I rebuilt it on OpenAI’s real-time transcription API.",
+    lessonTitle: "What went wrong",
     stack:
       "TypeScript, Node.js, Express, Next.js, React, Claude API, OpenAI Responses API, MCP, WebSockets, PostgreSQL with pgvector, NGINX",
   },
@@ -68,12 +158,17 @@ export const projects: Project[] = [
     id: "phishing",
     title: "Phishing Email Triage",
     tracks: [AI, IT],
-    status: "Shipped",
+    status: "In production",
     art: "hook",
     result: "About 50 reported emails a week",
-    row: {
-      title: ["Phishing", "Email Triage"],
-      body: "Does the first-pass review of reported emails. It checks DKIM, links and attachments against VirusTotal, and returns a risk assessment for a person to decide.",
+    feature: {
+      quote: "Staff report about 50 suspicious emails a week. Every one needs a first look.",
+      body: "A LangGraph workflow does the first review. It checks DKIM, sender IPs, links and attachments against VirusTotal and returns a structured risk assessment. A person makes the decision: the workflow never blocks or deletes anything.",
+      stats: [
+        ["~50", "reported emails a week"],
+        ["~5 min", "saved on each email"],
+      ],
+      stack: "Python, LangGraph, LangChain, Microsoft Foundry, VirusTotal",
     },
     role: "Built it",
     when: "2026",
@@ -87,15 +182,61 @@ export const projects: Project[] = [
     stack: "Python, LangGraph, LangChain, Microsoft Foundry, VirusTotal",
   },
   {
+    id: "mailbox",
+    title: "Mailbox Coverage Request Tool",
+    tracks: [IT],
+    status: "In production",
+    art: "letters",
+    result: "10 minutes down to 3 for each request",
+    feature: {
+      title: "Mailbox Coverage",
+      quote: "Technicians used to grant this access by hand in PowerShell.",
+      body: "When an assistant is away, a floater needs their mailbox folders and the lawyers’ calendars. Now HR or the help desk submits one request and a runbook applies access scoped to the lawyers being covered. There is no AI in it, because the rules are fixed.",
+      stats: [
+        ["10 → 3 min", "for each request"],
+        ["~50", "requests a month"],
+      ],
+      stack: "Power Apps, SharePoint, Logic Apps, Azure Automation",
+    },
+    role: "Built it end to end",
+    when: "2026",
+    summary:
+      "A self-service form for temporary mailbox access when an assistant covers for a colleague.",
+    sections: [
+      S(
+        "The problem",
+        "Each request was a ticket: about 50 a month at about 10 minutes each. The firm's rule is that floating assistants do not hold standing access to every mailbox.",
+      ),
+      S("My part", "Built all of it: the app, the list, the Logic App and the runbook."),
+      S(
+        "How it works",
+        "A Power Apps form writes the request to a SharePoint list. A Logic App picks it up and an Azure Automation runbook applies the permissions, scoped to the lawyers that assistant covers.",
+      ),
+      S(
+        "Decisions",
+        "Piloted in Power Automate, then moved to Logic Apps. Calling Azure Automation from Power Automate needs a premium licence for every user, and the service accounts already lived in Azure.",
+      ),
+      S("Result", "Each request from 10 to 3 minutes. About 70 hours a year."),
+    ],
+    lesson: "Next time I would price the licences before building the first version.",
+    stack: "Power Apps, SharePoint, Azure Logic Apps, Azure Automation",
+  },
+  {
     id: "clinical",
     title: "Clinical Feedback Helper",
     tracks: [AI, IT],
-    status: "Shipped",
+    status: "In production",
     art: "bubble",
     result: "About 100 sessions a month",
-    row: {
-      title: ["Clinical", "Feedback Helper"],
-      body: "Helps nursing preceptors write structured feedback, built for BCIT's School of Health Sciences. It asks a follow-up only when feedback lacks a concrete example, and the preceptor reviews every summary.",
+    feature: {
+      quote: "Nursing preceptors write feedback against four BCCNM standards of practice.",
+      body: "One n8n agent with tools asks a follow-up only when feedback lacks a concrete example, and searches a Pinecone index only when improvement strategies are needed. I led a team of eight and handed it to the next team with a written handover.",
+      stats: [
+        ["~100", "sessions a month"],
+        ["120 × 3", "test scenarios, runs"],
+        ["8", "on the team I led"],
+      ],
+      stack: "n8n, Pinecone, Supabase, few-shot prompting",
     },
     role: "Team and Technical Lead of 8",
     when: "Sept to Dec 2025",
@@ -134,7 +275,7 @@ export const projects: Project[] = [
     tracks: [AI, DATA],
     status: "Competition",
     art: "waves",
-    result: "1st place, Vancouver",
+    result: "1st place, Vancouver. A 5-model ensemble that also flags unknown signals",
     role: "Built the ML pipeline, in a team of 5",
     when: "Mar to Nov 2026",
     summary:
@@ -163,40 +304,10 @@ export const projects: Project[] = [
     stack: "Python, scikit-learn, PyTorch / Keras, NumPy, Jupyter",
   },
   {
-    id: "mailbox",
-    title: "Mailbox Coverage Request Tool",
-    tracks: [IT],
-    status: "Shipped",
-    art: "letters",
-    result: "10 minutes down to 3 for each request",
-    role: "Built it end to end",
-    when: "2026",
-    summary:
-      "A self-service form for temporary mailbox access when an assistant covers for a colleague.",
-    sections: [
-      S(
-        "The problem",
-        "Each request was a ticket: about 50 a month at about 10 minutes each. The firm's rule is that floating assistants do not hold standing access to every mailbox.",
-      ),
-      S("My part", "Built all of it: the app, the list, the Logic App and the runbook."),
-      S(
-        "How it works",
-        "A Power Apps form writes the request to a SharePoint list. A Logic App picks it up and an Azure Automation runbook applies the permissions, scoped to the lawyers that assistant covers.",
-      ),
-      S(
-        "Decisions",
-        "Piloted in Power Automate, then moved to Logic Apps. Calling Azure Automation from Power Automate needs a premium licence for every user, and the service accounts already lived in Azure.",
-      ),
-      S("Result", "Each request from 10 to 3 minutes. About 70 hours a year."),
-    ],
-    lesson: "Next time I would price the licences before building the first version.",
-    stack: "Power Apps, SharePoint, Azure Logic Apps, Azure Automation",
-  },
-  {
     id: "fileshare",
     title: "Legacy File Share Migration",
     tracks: [IT, DATA],
-    status: "Shipped",
+    status: "In production",
     art: "folders",
     result: "2 hours down to 3 minutes a folder",
     role: "Built the tool, mostly with Claude Code and Cursor under my direction",
@@ -225,7 +336,7 @@ export const projects: Project[] = [
     id: "ad",
     title: "AD Onboarding Automation",
     tracks: [IT],
-    status: "Shipped",
+    status: "In production",
     art: "badge",
     result: "30 minutes down to 3 for each new hire",
     role: "Built it",
@@ -256,7 +367,7 @@ export const projects: Project[] = [
     id: "workflows",
     title: "Freshservice Workflow Automation",
     tracks: [IT],
-    status: "Shipped",
+    status: "In production",
     art: "ticket",
     result: "Drive access, 15 minutes down to 5",
     role: "Gathered the requirements and built it",
@@ -284,37 +395,10 @@ export const projects: Project[] = [
     stack: "Freshservice, Azure Automation, webhooks",
   },
   {
-    id: "servicedesk",
-    title: "Service desk: Freshservice migration and KPI reporting",
-    tracks: [IT, DATA],
-    status: "Shipped",
-    art: "cluster",
-    result: "Weekly KPI reports for the IT manager",
-    role: "Configured, migrated and rolled out",
-    when: "2026",
-    summary:
-      "Moving the firm's service desk to Freshservice, rolling it out to another department, and reporting on it.",
-    sections: [
-      S(
-        "The problem",
-        "IT ran its tickets on an older tool, and departments handed work to each other by email.",
-      ),
-      S(
-        "My part",
-        "Configured Freshservice and migrated the service desk from InvGate. Built 6 to 10 workflow automations, including required fields before a ticket closes and automatic reopening when a requester replies. Rolled it out to Central Services and showed them how to customize it themselves.",
-      ),
-      S(
-        "Reporting",
-        "Weekly Power BI reports for the IT manager from Freshservice data, tracking the two-hour first-response SLA.",
-      ),
-    ],
-    stack: "Freshservice, Microsoft SQL Server, Power BI",
-  },
-  {
     id: "audit",
     title: "Mailbox Permission Audit",
     tracks: [IT],
-    status: "Shipped",
+    status: "In production",
     art: "key",
     result: "Covers every mailbox in the firm",
     role: "Built it and run the audits",
@@ -345,6 +429,33 @@ export const projects: Project[] = [
       ),
     ],
     stack: "Microsoft Copilot Studio, Azure Automation, SharePoint, Teams",
+  },
+  {
+    id: "servicedesk",
+    title: "Service desk: Freshservice migration and KPI reporting",
+    tracks: [IT, DATA],
+    status: "In production",
+    art: "cluster",
+    result: "Weekly KPI reports for the IT manager",
+    role: "Configured, migrated and rolled out",
+    when: "2026",
+    summary:
+      "Moving the firm's service desk to Freshservice, rolling it out to another department, and reporting on it.",
+    sections: [
+      S(
+        "The problem",
+        "IT ran its tickets on an older tool, and departments handed work to each other by email.",
+      ),
+      S(
+        "My part",
+        "Configured Freshservice and migrated the service desk from InvGate. Built 6 to 10 workflow automations, including required fields before a ticket closes and automatic reopening when a requester replies. Rolled it out to Central Services and showed them how to customize it themselves.",
+      ),
+      S(
+        "Reporting",
+        "Weekly Power BI reports for the IT manager from Freshservice data, tracking the two-hour first-response SLA.",
+      ),
+    ],
+    stack: "Freshservice, Microsoft SQL Server, Power BI",
   },
   {
     id: "aluminum",
@@ -418,7 +529,7 @@ export const projects: Project[] = [
     id: "image",
     title: "Image Conversion Utility",
     tracks: [IT],
-    status: "Shipped",
+    status: "In production",
     art: "frames",
     result: "Installed firm-wide",
     role: "Built it",
@@ -523,6 +634,7 @@ export const projects: Project[] = [
     stack: "OSPF, DHCP, NAT, nftables, Bash, systemd",
   },
 ];
-/** the first six projects, shown until someone picks a filter */
+/** the four featured rows and the six tiles under them, shown until someone picks a filter */
+export const SELECTED_COUNT = 10;
 export const SELECTED = "Selected";
 export const TRACKS = [SELECTED, AI, IT, DATA, "All"];

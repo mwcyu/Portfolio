@@ -13,7 +13,8 @@ const sizes = (page: Page) =>
 test("scrolling flies through the cloud rings while the name stays on screen", async ({ page }) => {
   await page.goto("/");
   expect((await sizes(page)).map((n) => +n.toFixed(2))).toEqual([0.74, 0.92, 1.16]);
-  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.4));
+  // the flight lasts 0.7 of a screen (CloudHero.module.css), so this is close to its end
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.65));
   await expect.poll(async () => (await sizes(page)).every((n) => n > 2)).toBe(true);
   // a nearer ring must stay larger, or the edge of the one behind it would show
   const [back, middle, front] = await sizes(page);

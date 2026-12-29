@@ -2,6 +2,7 @@
 
 import { getImageProps, type StaticImageData } from "next/image";
 import { useRef } from "react";
+import { home } from "@/content/home";
 import { site } from "@/content/site";
 import { gsap, MOTION, useGSAP } from "@/motion/gsap";
 import { Reveal } from "@/motion/Reveal";
@@ -85,23 +86,22 @@ export function CloudHero() {
         ))}
         <div className={styles.ground} />
         <div className={styles.copy}>
-          <p className={`wide ${styles.labels}`}>
-            <span>AI automation developer</span>
-            <span className={styles.dash} aria-hidden="true" />
-            <span>Hackathon winner</span>
+          <p className={`wide ${styles.chip} ${styles.intro}`}>
+            <span aria-hidden="true" />
+            {home.hero.available}
           </p>
-          <h1 id="hero-name" className="serif">
+          <h1 id="hero-name" className={`serif ${styles.intro}`}>
             {site.name}
           </h1>
           <Reveal as="p" className={`serif ${styles.statement}`}>
-            I build AI tools that real people use every day.
+            {home.hero.line}
           </Reveal>
-          <p className={styles.ctas}>
-            <a className="ul" href="#work">
-              See my work
+          <p className={`${styles.ctas} ${styles.intro}`}>
+            <a className="btn solid" href="#work">
+              {home.hero.primary}
             </a>
-            <a className="ul" href="#contact">
-              Contact me
+            <a className="btn" href={`mailto:${site.email}`}>
+              {home.hero.secondary}
             </a>
           </p>
         </div>

@@ -17,6 +17,13 @@ const sans = Google_Sans({
   variable: "--font-sans",
 });
 const serif = Fraunces({ subsets: ["latin"], axes: ["opsz"], variable: "--font-serif" });
+// a variable Google font loads one style at a time
+const serifItalic = Fraunces({
+  subsets: ["latin"],
+  style: "italic",
+  axes: ["opsz"],
+  variable: "--font-serif-italic",
+});
 const wide = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-wide" });
 
 export const metadata: Metadata = {
@@ -28,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${wide.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${serifItalic.variable} ${wide.variable}`}>
       <body>
         <GrainFilter />
         <div id="frame">

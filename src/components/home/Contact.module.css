@@ -1,0 +1,97 @@
+/* the page's last block; the star field behind it is back at full strength here */
+.contact {
+  position: relative;
+  font-size: 17px;
+  line-height: 1.45;
+  background: linear-gradient(rgba(5, 10, 30, 0), rgba(5, 10, 30, 0.35));
+}
+.inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 120px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.inner > * {
+  margin: 0;
+}
+.label {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  color: var(--accent);
+}
+.contact h2 {
+  font: 300 clamp(64px, 9vw, 136px) / 0.9 var(--serif);
+  letter-spacing: -0.045em;
+}
+.email {
+  align-self: flex-start;
+  font: italic 300 clamp(28px, 3.4vw, 48px) / 1.45 var(--serif-italic);
+  letter-spacing: -0.02em;
+}
+.email::after {
+  bottom: 0.08em;
+}
+.email:hover {
+  color: var(--accent);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.buttons a {
+  padding: 0 22px;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+/* no address yet: it looks like the button it will be, but does not act like one */
+.buttons a:not([href]) {
+  cursor: default;
+}
+.buttons a:not([href]):hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 72px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  .contact {
+    font-size: 16px;
+  }
+  .inner {
+    padding: 88px 20px 28px;
+    gap: 22px;
+  }
+  .label {
+    font-size: 11px;
+  }
+  .contact h2 {
+    font-size: 60px;
+  }
+  .email {
+    font-size: 28px;
+  }
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .buttons a:last-child {
+    grid-column: 1 / -1;
+  }
+  .foot {
+    margin-top: 40px;
+    padding-top: 16px;
+    font-size: 13px;
+  }
+}

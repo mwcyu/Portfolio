@@ -3,9 +3,9 @@
 import { useRef, type ReactNode } from "react";
 import { DESKTOP, gsap, MOBILE, REDUCED, useGSAP } from "./gsap";
 
-type ParallaxProps = { variant: "row" | "bleed"; className?: string; children: ReactNode };
+type ParallaxProps = { variant: "row" | "bleed" | "drift"; className?: string; children: ReactNode };
 
-/** Scrubbed parallax: row images travel inside their frame, full-bleed images drift and settle. */
+/** Scrubbed parallax: row images travel inside their frame, full-bleed images drift and settle, mock windows drift a few pixels. */
 export function Parallax({ variant, className, children }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -23,7 +23,10 @@ export function Parallax({ variant, className, children }: ParallaxProps) {
           scrub: 0.3,
         };
 
-        if (variant === "row") {
+        if (variant === "drift") {
+          const y = isMobile ? 14 : 28;
+          gsap.fromTo(ref.current, { y: y }, { y: -y, ease: "none", scrollTrigger });
+        } else if (variant === "row") {
           const y = isMobile ? 6 : 8;
           gsap.fromTo(
             ref.current,

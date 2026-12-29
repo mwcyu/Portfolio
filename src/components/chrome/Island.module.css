@@ -9,7 +9,7 @@
   place-content: center;
   place-items: center;
   width: var(--w, max-content);
-  height: 56px;
+  height: var(--h, 56px);
   overflow: clip;
   border-radius: 28px;
   background: var(--fg);
@@ -21,9 +21,6 @@
     height 0.6s var(--ease),
     background-color 0.8s var(--ease),
     color 0.8s var(--ease);
-}
-.small {
-  height: 46px;
 }
 .island :focus-visible {
   outline-offset: -3px;
@@ -58,7 +55,7 @@
   align-items: center;
   min-height: 44px;
 }
-.links a::after {
+.links a:not(.resume)::after {
   content: "";
   position: absolute;
   inset: auto 0 9px;
@@ -67,10 +64,37 @@
   transform-origin: 100% 50%;
   transition: transform 0.65s var(--ease);
 }
-.links a:hover::after,
+.links a:not(.resume):hover::after,
 .links a[aria-current]::after {
   transform: none;
   transform-origin: 0 50%;
+}
+/* the one boxed link, as the square Résumé button is in the design; rounded to sit inside the pill */
+.links .resume {
+  padding: 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 22px;
+  transition:
+    background-color 0.65s var(--ease),
+    color 0.65s var(--ease);
+}
+.links .resume:hover {
+  background: var(--bg);
+  color: var(--fg);
+}
+/* five links and the name do not fit a phone on one line: they wrap, and the pill grows to hold them */
+@media (max-width: 650px) {
+  .full {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 14px;
+    width: max-content;
+    max-width: min(calc(100vw - 16px), 340px);
+    padding: 6px 14px;
+  }
+  .links {
+    display: contents;
+  }
 }
 .name {
   font: 300 25px / 1 var(--serif);
