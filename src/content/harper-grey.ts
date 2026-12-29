@@ -20,7 +20,7 @@ export const harperGrey: Chapter = {
     {
       type: "statement",
       title: "An AI platform the firm adopted",
-      text: "Lawyers and staff use the Legal AI Platform to research with cited sources, analyze documents and draft Word, Excel and PowerPoint work. Two of us build it. My title is IT Support Technician, so I support the same people who use it, and what they ask for is what I build next.",
+      text: "Lawyers and staff use the Legal AI Platform to research with cited sources, analyze documents and draft Word, Excel and PowerPoint work. Two of us build it. My role is IT Support Technician / AI Platform Developer, so I support the same people who use it, and what they ask for is what I build next.",
     },
     {
       type: "facts",

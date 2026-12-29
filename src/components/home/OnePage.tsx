@@ -137,8 +137,8 @@ export function OnePage() {
           <p>
             I&apos;m one of two engineers building the Legal AI Platform at Harper Grey LLP, a
             280-person law firm in Vancouver. I built its voice dictation, its web search with
-            citations, and its search across all the documents in a matter. My job title is IT
-            Support Technician.
+            citations, and its search across all the documents in a matter. My role is IT Support
+            Technician / AI Platform Developer.
           </p>
           <p className="muted">
             I also support the people who use it, so I hear first when something doesn&apos;t work.
@@ -280,7 +280,7 @@ export function OnePage() {
           title="Experience"
           items={[
             {
-              term: "Harper Grey LLP, IT Support Technician",
+              term: "Harper Grey LLP, IT Support Technician / AI Platform Developer",
               detail:
                 "Jan 2026 to present. One of two engineers on the Legal AI Platform since May 2026. Shipped 9 internal tools in the first year, while resolving 20+ support tickets a day for a 280-person firm.",
             },
