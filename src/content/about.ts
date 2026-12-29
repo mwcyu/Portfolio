@@ -23,7 +23,7 @@ export const about: Chapter = {
       heading: "h2",
       title: "Experience",
       items: [
-        { term: "IT Support Technician, Harper Grey LLP", detail: "January 2026 to now. One of two engineers on the Legal AI Platform since May 2026, and the builder of the firm’s IT automations. 15+ support tickets a day." },
+        { term: "IT Support Technician / AI Platform Developer, Harper Grey LLP", detail: "January 2026 to now. One of two engineers on the Legal AI Platform since May 2026, and the builder of the firm’s IT automations. 15+ support tickets a day." },
         { term: "Peer Tutor, BCIT Learning Commons", detail: "September 2025 to now. About 30 students across programming, Linux, networking and databases." },
         { term: "Private Python Tutor", detail: "January to May 2025. Raised students’ grades by up to 30%." },
       ],
