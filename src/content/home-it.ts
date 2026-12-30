@@ -1,6 +1,7 @@
 // Copy for /it-support: the one-page home aimed at IT support roles. It shares the layout with / and
 // changes only the words and which projects lead. Everything here also appears on the main site,
-// except the support skills the person confirmed on 2026-12-29 (hardware, networking, patching and assets).
+// except the support skills the person confirmed on 2026-12-29 (hardware, networking, patching and assets)
+// and Windows, confirmed on 2026-12-30.
 import { home, type HomeCopy } from "./home";
 
 export const homeIt: HomeCopy = {
@@ -62,6 +63,7 @@ export const homeIt: HomeCopy = {
     ],
     // the first list is picked out in the accent colour
     aiSkills: [
+      "Windows",
       "Microsoft 365",
       "Active Directory",
       "Azure Automation",
@@ -82,6 +84,6 @@ export const homeIt: HomeCopy = {
   },
   contact: {
     ...home.contact,
-    label: "Looking for IT support roles",
+    label: "Looking for IT and AI automation roles",
   },
 };
