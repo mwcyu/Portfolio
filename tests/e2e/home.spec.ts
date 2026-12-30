@@ -198,7 +198,7 @@ test.describe("the IT support version", () => {
   test("leads with IT support and its own projects", async ({ page }) => {
     await expect(page.getByText(/^IT support in Richmond, BC\./)).toBeVisible();
     await expect(page.locator("#work article h3").first()).toHaveText("Mailbox Coverage");
-    await expect(page.getByText("Looking for IT support roles")).toBeAttached();
+    await expect(page.getByText("Looking for IT and AI automation roles")).toBeAttached();
   });
 
   test("its island links stay on the page", async ({ page, isMobile }) => {
